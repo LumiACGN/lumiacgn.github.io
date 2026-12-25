@@ -1,0 +1,139 @@
+/* 「墨染樱」设计令牌 —— 严格延续 LumiACGN/LumiACGN profile-readme-design 规范 */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* 背景层级：墨夜底渐变 */
+  --bg-solid: #15141f;
+  --bg-page: linear-gradient(155deg, #1d1c27 0%, #171622 55%, #11101a 100%);
+  --bg-surface: linear-gradient(180deg, #1e1d29 0%, #13121c 100%);
+  --bg-surface-flat: #1b1a26;
+  --bg-elevated: #232231;
+  --bg-code: #161522;
+  --bg-header: rgba(23, 22, 34, 0.84);
+  --bg-overlay: rgba(13, 12, 20, 0.78);
+
+  /* 边框与双发丝线 */
+  --border-outer: #3a3949;
+  --border-subtle: rgba(166, 173, 200, 0.14);
+  --border-inner-sakura: rgba(245, 194, 231, 0.22);
+  --border-strong: rgba(245, 194, 231, 0.42);
+
+  /* 墨痕 / 月晕 / 樱枝 */
+  --ink-wash-far: #262535;
+  --ink-wash-near: #2a2938;
+  --ink-fleck: #31304a;
+  --branch: #3d3c50;
+  --branch-fine: #3b3a4e;
+  --moon-glow: #f5c2e7;
+  --moon-glow-op: 0.32;
+  --moon-outer: #f5c2e7;
+  --moon-outer-op: 0.14;
+  --moon-inner: #fbd8ee;
+  --moon-inner-op: 0.22;
+
+  /* 唯一色系纪律：主色樱粉 / 辅色 mauve / 强调深樱与朱印 */
+  --sakura: #f5c2e7;
+  --sakura-2: #f8b8d0;
+  --sakura-3: #fbd3e6;
+  --sakura-4: #eeb5d6;
+  --sakura-soft: rgba(245, 194, 231, 0.12);
+  --sakura-glow: rgba(245, 194, 231, 0.16);
+  --mauve: #cba6f7;
+  --mauve-soft: rgba(203, 166, 247, 0.13);
+  --stamp: #e0799c;
+  --roller: #45435e;
+  --roller-knob: #cba6f7;
+  --roller-knob-in: #1e1d29;
+
+  /* 文字色阶 */
+  --text-primary: #f7f0f7;
+  --text-body: #dcd5e3;
+  --text-secondary: #a6adc8;
+  --text-muted: #8b91ad;
+  --text-on-accent: #181624;
+
+  /* 仅用于品牌主标「墨染樱」 */
+  --title-grad: linear-gradient(90deg, #fad2ec 0%, #f5c2e7 50%, #eaa9d6 100%);
+
+  /* 和纸点纹 */
+  --dots-color: rgba(255, 255, 255, 0.048);
+  --shadow-panel: 0 22px 60px rgba(8, 7, 14, 0.48);
+  --shadow-soft: 0 10px 30px rgba(8, 7, 14, 0.34);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* 背景层级：素笺粉白渐变 */
+  --bg-solid: #faf0f6;
+  --bg-page: linear-gradient(155deg, #fffbfd 0%, #fbeef6 55%, #f5e6f0 100%);
+  --bg-surface: linear-gradient(180deg, #fffcfd 0%, #fbeaf4 100%);
+  --bg-surface-flat: #fff8fc;
+  --bg-elevated: #fff4fa;
+  --bg-code: #f8eef4;
+  --bg-header: rgba(255, 250, 253, 0.86);
+  --bg-overlay: rgba(38, 36, 47, 0.45);
+
+  /* 边框与双发丝线 */
+  --border-outer: #e9cfe0;
+  --border-subtle: rgba(122, 117, 144, 0.18);
+  --border-inner-sakura: rgba(201, 98, 154, 0.24);
+  --border-strong: rgba(201, 98, 154, 0.46);
+
+  /* 墨痕 / 月晕 / 樱枝 */
+  --ink-wash-far: rgba(43, 42, 56, 0.06);
+  --ink-wash-near: rgba(43, 42, 56, 0.085);
+  --ink-fleck: rgba(90, 85, 104, 0.16);
+  --branch: #4a4356;
+  --branch-fine: #544c62;
+  --moon-glow: #f2a7cb;
+  --moon-glow-op: 0.30;
+  --moon-outer: #f3b1d2;
+  --moon-outer-op: 0.28;
+  --moon-inner: #fbd8ee;
+  --moon-inner-op: 0.45;
+
+  /* 主色深樱 / 辅色柔紫 mauve / 朱印 */
+  --sakura: #c9629a;
+  --sakura-2: #d479ab;
+  --sakura-3: #e98ab8;
+  --sakura-4: #b8548a;
+  --sakura-soft: rgba(201, 98, 154, 0.10);
+  --sakura-glow: rgba(242, 167, 203, 0.18);
+  --mauve: #8f63c7;
+  --mauve-soft: rgba(143, 99, 199, 0.10);
+  --stamp: #d4577f;
+  --roller: #ecd2e2;
+  --roller-knob: #d479ab;
+  --roller-knob-in: #fffcfd;
+
+  /* 文字色阶 */
+  --text-primary: #26242f;
+  --text-body: #3d3746;
+  --text-secondary: #6f6885;
+  --text-muted: #847d97;
+  --text-on-accent: #fffafd;
+
+  --title-grad: linear-gradient(90deg, #d479ab 0%, #c9629a 50%, #b8548a 100%);
+
+  --dots-color: rgba(90, 85, 104, 0.085);
+  --shadow-panel: 0 18px 46px rgba(132, 82, 114, 0.13);
+  --shadow-soft: 0 8px 24px rgba(132, 82, 114, 0.09);
+}
+
+:root {
+  --font-display: "LXGW WenKai Screen", "Shippori Mincho", "PingFang SC", "Noto Serif SC", serif;
+  --font-body: "LXGW WenKai Screen", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+
+  --container-max: 1180px;
+  --header-h: 64px;
+  --ease-ink: cubic-bezier(0.22, 1, 0.36, 1);
+}

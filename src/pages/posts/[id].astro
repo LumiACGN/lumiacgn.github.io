@@ -1,0 +1,181 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PetalDivider from '../../components/PetalDivider.astro';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('posts')).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  );
+
+  return posts.map((post, index) => ({
+    params: { id: post.id },
+    props: {
+      post,
+      prevPost: posts[index + 1] ?? null,
+      nextPost: posts[index - 1] ?? null,
+    },
+  }));
+}
+
+const { post, prevPost, nextPost } = Astro.props;
+const { Content, headings } = await render(post);
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+function fmtDate(d: Date) {
+  return d.toISOString().slice(0, 10);
+}
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} showProgress={true}>
+  <article class="section-tight" style="padding-top:clamp(2.4rem, 4.5vw, 3.8rem);padding-bottom:4.5rem;">
+    <div class="container">
+      <div style="margin-bottom:1.2rem;">
+        <a href="/posts/" class="section-more mono" style="font-size:0.8rem;">
+          <span aria-hidden="true">←</span>
+          <span>返回札记目录</span>
+        </a>
+      </div>
+
+      <div class="article-layout">
+        <div>
+          <header class="article-header">
+            <div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;">
+              <span class="chip chip-sakura">{post.data.category}</span>
+              {post.data.placeholder && <span class="chip chip-mauve">占位示例</span>}
+            </div>
+            <h1>{post.data.title}</h1>
+            <div class="article-meta">
+              <span>发布于 {fmtDate(post.data.pubDate)}</span>
+              <span>约 {post.data.readingMinutes} 分钟读完</span>
+              {post.data.tags.map((t) => (
+                <span style="color:var(--text-secondary);">#{t}</span>
+              ))}
+            </div>
+          </header>
+
+          {post.data.placeholder && (
+            <div class="placeholder-notice" role="note">
+              <span aria-hidden="true">🌸</span>
+              <div>
+                <strong>占位文章提示：</strong>此篇仅用于预览排版、代码块高亮与目录交互。编辑
+                <code>src/content/posts/{post.id}.md</code> 并将 <code>placeholder: false</code> 即可转为正式文章。
+              </div>
+            </div>
+          )}
+
+          <div class="prose" id="article-prose">
+            <Content />
+          </div>
+
+          <div style="margin-top:2.8rem;">
+            <PetalDivider />
+          </div>
+
+          <nav class="article-nav" aria-label="相邻文章">
+            {prevPost ? (
+              <a href={`/posts/${prevPost.id}/`} class="article-nav-link">
+                <span class="article-nav-label">← 较早一篇</span>
+                <span class="article-nav-title">{prevPost.data.title}</span>
+              </a>
+            ) : (
+              <div></div>
+            )}
+            {nextPost && (
+              <a href={`/posts/${nextPost.id}/`} class="article-nav-link is-next">
+                <span class="article-nav-label">较新一篇 →</span>
+                <span class="article-nav-title">{nextPost.data.title}</span>
+              </a>
+            )}
+          </nav>
+        </div>
+
+        {tocHeadings.length > 0 && (
+          <aside class="toc-aside" aria-label="文章卷目">
+            <p class="toc-heading">卷目 · TOC</p>
+            <ul class="toc-list">
+              {tocHeadings.map((h) => (
+                <li>
+                  <a
+                    href={`#${h.slug}`}
+                    class:list={['toc-link', `depth-${h.depth}`]}
+                    data-toc-slug={h.slug}
+                  >
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    // 1. 阅读进度条
+    const bar = document.getElementById('reading-progress');
+    const onScroll = () => {
+      if (!bar) return;
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      bar.style.width = `${pct.toFixed(1)}%`;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // 2. 代码块增强：语言标题栏 + 一键复制
+    document.querySelectorAll('#article-prose pre.astro-code').forEach((pre) => {
+      if (pre.parentElement?.classList.contains('code-block-wrapper')) return;
+      const lang = pre.getAttribute('data-language') || 'text';
+      const wrapper = document.createElement('div');
+      wrapper.className = 'code-block-wrapper';
+
+      const header = document.createElement('div');
+      header.className = 'code-block-header';
+
+      const langEl = document.createElement('span');
+      langEl.className = 'code-block-lang';
+      langEl.textContent = lang;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'code-copy-btn';
+      btn.textContent = '复制';
+      btn.addEventListener('click', async () => {
+        const text = pre.textContent || '';
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = '已复制 ✓';
+        } catch {
+          btn.textContent = '复制失败';
+        }
+        setTimeout(() => (btn.textContent = '复制'), 1800);
+      });
+
+      header.append(langEl, btn);
+      pre.parentNode?.insertBefore(wrapper, pre);
+      wrapper.append(header, pre);
+    });
+
+    // 3. 卷目高亮（IntersectionObserver）
+    const tocLinks = Array.from(document.querySelectorAll('[data-toc-slug]'));
+    if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+      const map = new Map(tocLinks.map((a) => [a.getAttribute('data-toc-slug'), a]));
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            tocLinks.forEach((a) => a.classList.remove('is-active'));
+            map.get(entry.target.id)?.classList.add('is-active');
+          });
+        },
+        { rootMargin: '-80px 0px -70% 0px', threshold: 0 }
+      );
+      document.querySelectorAll('#article-prose h2[id], #article-prose h3[id]').forEach((h) => obs.observe(h));
+    }
+  })();
+</script>

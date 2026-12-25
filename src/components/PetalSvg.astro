@@ -1,0 +1,32 @@
+---
+interface Props {
+  size?: number;
+  rotate?: number;
+  color?: string;
+  opacity?: number;
+  class?: string;
+}
+
+const {
+  size = 18,
+  rotate = 0,
+  color = 'var(--sakura)',
+  opacity = 0.9,
+  class: className = '',
+} = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="-10 -10 20 22"
+  width={size}
+  height={size}
+  class={className}
+  aria-hidden="true"
+  style={`display:inline-block;flex-shrink:0;opacity:${opacity};transform:rotate(${rotate}deg);`}
+>
+  <path
+    d="M0,10 C-6,6 -9,1 -8,-4 C-7.4,-8 -3.5,-9.5 -1.6,-6.8 C-1,-5.6 1,-5.6 1.6,-6.8 C3.5,-9.5 7.4,-8 8,-4 C9,1 6,6 0,10 Z"
+    fill={color}
+  />
+</svg>

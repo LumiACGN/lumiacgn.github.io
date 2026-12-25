@@ -1,0 +1,29 @@
+---
+import { SITE } from '../data/site';
+import PetalSvg from './PetalSvg.astro';
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-epigraph">
+      <PetalSvg size={13} rotate={-20} opacity={0.78} />
+      <span>{SITE.footerEpigraph}</span>
+      <PetalSvg size={13} rotate={24} opacity={0.78} />
+    </p>
+
+    <div class="footer-links">
+      {SITE.nav.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
+      <a href="/rss.xml">RSS</a>
+      <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href={SITE.profileRepoUrl} target="_blank" rel="noopener noreferrer">墨染樱规范</a>
+    </div>
+
+    <p class="footer-meta">
+      © 2026 {SITE.owner} ({SITE.handle}) · 以「墨夜樱」设计语言手作构建 · Astro 7 &amp; Vanilla CSS
+      <br />
+      字体：<a href="https://github.com/lxgw/LxgwWenKai" target="_blank" rel="noopener noreferrer">LXGW WenKai Screen</a> (SIL OFL 1.1) · JetBrains Mono · Shippori Mincho
+    </p>
+  </div>
+</footer>

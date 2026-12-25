@@ -1,0 +1,201 @@
+---
+---
+
+<div id="cmdk-backdrop" class="cmdk-backdrop" role="dialog" aria-modal="true" aria-label="站内搜索与快捷命令" hidden>
+  <div class="cmdk-dialog">
+    <div class="cmdk-input-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--sakura)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <input
+        id="cmdk-input"
+        type="search"
+        class="cmdk-input"
+        placeholder="搜索文章、项目、页面或命令..."
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <kbd class="chip" style="font-size:0.7rem;">ESC</kbd>
+    </div>
+
+    <div id="cmdk-results" class="cmdk-results" role="listbox" aria-label="搜索结果"></div>
+
+    <div class="cmdk-footer">
+      <span>↑↓ 选择 · Enter 跳转 · Esc 关闭</span>
+      <span style="color:var(--sakura);">路弥 · 墨染樱</span>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const backdrop = document.getElementById('cmdk-backdrop');
+    const input = document.getElementById('cmdk-input');
+    const resultsEl = document.getElementById('cmdk-results');
+    const openBtn = document.getElementById('cmdk-open-btn');
+
+    let items = null;
+    let filtered = [];
+    let selectedIndex = 0;
+
+    const actions = [
+      {
+        group: '快捷操作',
+        title: '切换主题：墨夜樱 / 素笺樱',
+        subtitle: 'Theme',
+        keywords: 'theme dark light 主题 暗色 浅色 墨夜樱 素笺樱',
+        run: () => window.__toggleLumiTheme?.(),
+      },
+      {
+        group: '快捷操作',
+        title: '前往 GitHub · LumiACGN',
+        subtitle: 'External',
+        keywords: 'github repo code 仓库',
+        href: 'https://github.com/LumiACGN',
+        external: true,
+      },
+      {
+        group: '快捷操作',
+        title: '订阅 RSS Feed',
+        subtitle: '/rss.xml',
+        keywords: 'rss feed 订阅 xml',
+        href: '/rss.xml',
+      },
+    ];
+
+    async function loadIndex() {
+      if (items) return items;
+      try {
+        const res = await fetch('/search-index.json');
+        const data = await res.json();
+        items = [...data, ...actions];
+      } catch {
+        items = [...actions];
+      }
+      return items;
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function renderList() {
+      if (!resultsEl) return;
+      if (filtered.length === 0) {
+        resultsEl.innerHTML = '<div style="padding:1.6rem 1rem;text-align:center;color:var(--text-muted);font-size:0.9rem;">未找到匹配条目，试试「墨染樱」或「Clavis」。</div>';
+        return;
+      }
+
+      const groups = new Map();
+      filtered.forEach((item, idx) => {
+        const g = item.group || '结果';
+        if (!groups.has(g)) groups.set(g, []);
+        groups.get(g).push({ item, idx });
+      });
+
+      let html = '';
+      for (const [groupName, groupItems] of groups.entries()) {
+        html += `<div class="cmdk-group-label">${escapeHtml(groupName)}</div>`;
+        for (const { item, idx } of groupItems) {
+          const activeClass = idx === selectedIndex ? ' is-selected' : '';
+          html += `<button type="button" class="cmdk-item${activeClass}" role="option" aria-selected="${idx === selectedIndex}" data-cmdk-idx="${idx}">
+            <span class="cmdk-item-title">${escapeHtml(item.title)}</span>
+            <span class="cmdk-item-sub">${escapeHtml(item.subtitle || '')}</span>
+          </button>`;
+        }
+      }
+      resultsEl.innerHTML = html;
+
+      resultsEl.querySelectorAll('[data-cmdk-idx]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const i = Number(el.getAttribute('data-cmdk-idx'));
+          execute(filtered[i]);
+        });
+      });
+
+      const activeEl = resultsEl.querySelector('.is-selected');
+      activeEl?.scrollIntoView({ block: 'nearest' });
+    }
+
+    function updateFilter(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        filtered = (items || []).slice(0, 14);
+      } else {
+        filtered = (items || []).filter((it) => {
+          const hay = `${it.title} ${it.subtitle || ''} ${it.keywords || ''} ${it.group || ''}`.toLowerCase();
+          return hay.includes(q);
+        });
+      }
+      selectedIndex = 0;
+      renderList();
+    }
+
+    function execute(item) {
+      if (!item) return;
+      close();
+      if (typeof item.run === 'function') {
+        item.run();
+      } else if (item.href) {
+        if (item.external) {
+          window.open(item.href, '_blank', 'noopener,noreferrer');
+        } else {
+          window.location.href = item.href;
+        }
+      }
+    }
+
+    async function open() {
+      if (!backdrop || !input) return;
+      backdrop.hidden = false;
+      backdrop.classList.add('is-open');
+      await loadIndex();
+      input.value = '';
+      updateFilter('');
+      setTimeout(() => input.focus(), 10);
+    }
+
+    function close() {
+      if (!backdrop) return;
+      backdrop.classList.remove('is-open');
+      backdrop.hidden = true;
+    }
+
+    openBtn?.addEventListener('click', open);
+    backdrop?.addEventListener('click', (e) => {
+      if (e.target === backdrop) close();
+    });
+
+    input?.addEventListener('input', () => updateFilter(input.value));
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop?.classList.contains('is-open')) close();
+        else open();
+        return;
+      }
+      if (!backdrop?.classList.contains('is-open')) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        close();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (filtered.length) {
+          selectedIndex = (selectedIndex + 1) % filtered.length;
+          renderList();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (filtered.length) {
+          selectedIndex = (selectedIndex - 1 + filtered.length) % filtered.length;
+          renderList();
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        execute(filtered[selectedIndex]);
+      }
+    });
+  })();
+</script>

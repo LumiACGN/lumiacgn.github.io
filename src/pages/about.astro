@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PetalDivider from '../components/PetalDivider.astro';
+import PetalSvg from '../components/PetalSvg.astro';
+import { DEV_SPEC, EPIGRAPH_LINES, QUOTE_A, QUOTE_B, RULE20, RULE6, SITE } from '../data/site';
+---
+
+<BaseLayout title="关于" description="关于路弥（LumiACGN）：世界观舞台卡、勇者部六条、喜欢的句子与妹控二十条和风挂轴。">
+  <section class="page-banner">
+    <div class="container">
+      <p class="page-banner-kicker">~/about · COLOPHON</p>
+      <h1>素笺 · 关于路弥</h1>
+      <p class="page-banner-desc">
+        延续自 <a href={SITE.profileRepoUrl} target="_blank" rel="noopener noreferrer" style="color:var(--sakura);border-bottom:1px dotted var(--sakura);">LumiACGN/LumiACGN</a> 主页的所有核心元素——礼弥舞台卡、勇者部六条、喜欢的句子与「妹控二十条」挂轴。
+      </p>
+    </div>
+  </section>
+
+  <!-- 世界观舞台卡（呼应 stage-*.svg） -->
+  <section class="section-tight" style="padding-top:0;">
+    <div class="container">
+      <div class="ink-panel" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr));gap:2rem;align-items:center;">
+        <div class="art-frame">
+          <div class="art-frame-media" style="aspect-ratio:4/3;">
+            <img src="/images/sankarea.jpg" alt="散华礼弥与绣球花、和伞" loading="eager" />
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:1.1rem;">
+          <div style="display:flex;align-items:center;gap:0.55rem;">
+            <PetalSvg size={16} rotate={20} opacity={0.85} />
+            <span class="mono" style="font-size:0.78rem;color:var(--sakura);letter-spacing:0.12em;">STAGE · 散华礼弥与题词</span>
+          </div>
+
+          <div style="display:grid;gap:0.4rem;">
+            {EPIGRAPH_LINES.map((line) => (
+              <p style="font-family:var(--font-display);font-size:clamp(1.18rem, 2vw, 1.55rem);color:var(--text-primary);line-height:1.45;">
+                <span>{line.pre}</span>
+                <span style="color:var(--sakura);">{line.hi}</span>
+              </p>
+            ))}
+          </div>
+
+          <p style="color:var(--text-secondary);font-size:0.94rem;line-height:1.8;">
+            我是路弥（LumiACGN），一名喜欢把桌面、工具和个人主页都打磨出温度的程序员，也是一位资深二次元美少女爱好者。这里目前保留占位简介，你可以随时在 <code>src/pages/about.astro</code> 和 <code>src/data/site.ts</code> 中写下真实经历与联系方式。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 勇者部六条 & 喜欢的句子 -->
+  <section class="section-tight">
+    <div class="container grid-2">
+      <div class="ink-panel" style="display:flex;flex-direction:column;justify-content:center;">
+        <div style="display:flex;align-items:center;justify-content:center;gap:0.65rem;margin-bottom:0.6rem;">
+          <span style="width:42px;height:1px;background:var(--sakura);opacity:0.45;"></span>
+          <PetalSvg size={14} rotate={55} opacity={0.85} />
+          <h2 style="font-family:var(--font-display);font-size:1.5rem;letter-spacing:0.08em;background:var(--title-grad);-webkit-background-clip:text;background-clip:text;color:transparent;">
+            「勇者部六条」
+          </h2>
+          <PetalSvg size={14} rotate={-30} color="var(--sakura-2)" opacity={0.85} />
+          <span style="width:42px;height:1px;background:var(--sakura);opacity:0.45;"></span>
+        </div>
+
+        <ul class="rule6-list" style="align-items:center;text-align:center;">
+          {RULE6.map(([pre, txt]) => (
+            <li class="rule6-item" style="justify-content:center;">
+              <span class="rule6-num">{pre}</span>
+              <span>{txt}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="ink-panel" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:1.25rem;">
+        <div style="display:flex;align-items:center;gap:0.8rem;">
+          <span style="width:52px;height:1px;background:var(--sakura);opacity:0.35;"></span>
+          <PetalSvg size={16} rotate={0} opacity={0.9} />
+          <span style="width:52px;height:1px;background:var(--sakura);opacity:0.35;"></span>
+        </div>
+
+        <div style="display:grid;gap:0.45rem;font-family:var(--font-display);font-size:1.06rem;color:var(--text-primary);line-height:1.8;">
+          {QUOTE_A.map((ln) => <p>{ln}</p>)}
+        </div>
+
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <span style="width:44px;height:1px;background:var(--sakura);opacity:0.4;"></span>
+          <PetalSvg size={13} rotate={12} color="var(--sakura-2)" opacity={0.85} />
+          <span style="width:44px;height:1px;background:var(--sakura);opacity:0.4;"></span>
+        </div>
+
+        <div style="display:grid;gap:0.45rem;font-family:var(--font-display);font-size:1.06rem;color:var(--text-primary);line-height:1.8;">
+          {QUOTE_B.map((ln) => <p>{ln}</p>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <PetalDivider label="KAKEJIKU SCROLL" />
+  </div>
+
+  <!-- 「妹控二十条」和风挂轴 -->
+  <section class="section-tight" aria-labelledby="rule20-heading">
+    <div class="container">
+      <div class="kakejiku-wrap">
+        <div class="kakejiku-cord" aria-hidden="true"></div>
+        <div class="kakejiku-roller" aria-hidden="true">
+          <span class="kakejiku-knob"></span>
+          <span class="kakejiku-knob"></span>
+        </div>
+
+        <div class="kakejiku-body">
+          <div class="kakejiku-header">
+            <h2 id="rule20-heading" class="kakejiku-title">「妹控二十条」</h2>
+            <span class="hanko-seal" aria-hidden="true">妹</span>
+          </div>
+
+          <ol class="rule20-list">
+            {RULE20.map((item, i) => (
+              <li class="rule20-item">
+                <span class="rule20-num">{String.fromCharCode(0x2460 + i)}</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div class="kakejiku-roller" aria-hidden="true">
+          <span class="kakejiku-knob"></span>
+          <span class="kakejiku-knob"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <PetalDivider />
+  </div>
+
+  <!-- 开发者档案与致谢 -->
+  <section class="section-tight" style="padding-bottom:4.5rem;">
+    <div class="container grid-2">
+      <div class="ink-panel">
+        <h3 style="font-family:var(--font-display);font-size:1.25rem;color:var(--text-primary);margin-bottom:0.4rem;">
+          工具箱与占位档案
+        </h3>
+        <div class="spec-rows">
+          {DEV_SPEC.map((row) => (
+            <div class="spec-row">
+              <span class="spec-key">{row.key}</span>
+              <span class="spec-val">{row.val}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="ink-panel" style="display:flex;flex-direction:column;gap:0.9rem;">
+        <h3 style="font-family:var(--font-display);font-size:1.25rem;color:var(--text-primary);">
+          站点规格与开源致谢
+        </h3>
+        <p style="font-size:0.92rem;color:var(--text-secondary);line-height:1.78;">
+          本站点遵循 <code>LumiACGN/LumiACGN</code> 中 <code>.claude/skills/profile-readme-design/</code> 的单一色系纪律（樱粉 / mauve / 深樱），零 TailwindCSS，全部样式为模块化原生 CSS。
+        </p>
+        <ul style="display:grid;gap:0.4rem;font-size:0.88rem;color:var(--text-secondary);">
+          <li>· <strong>LXGW WenKai Screen</strong> — SIL Open Font License 1.1</li>
+          <li>· <strong>JetBrains Mono &amp; Shippori Mincho</strong> — SIL OFL 1.1</li>
+          <li>· <strong>Astro 7 &amp; Catppuccin Shiki Themes</strong> — MIT</li>
+          <li>· <strong>联系方式占位</strong> — 可补充邮箱、Telegram、Bangumi 等链接</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,304 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroShowcase from '../components/HeroShowcase.astro';
+import PetalDivider from '../components/PetalDivider.astro';
+import PetalSvg from '../components/PetalSvg.astro';
+import { DEV_SPEC, QUOTE_A, RULE6 } from '../data/site';
+import { PROJECTS } from '../data/projects';
+import { ACGN_LOGS, FAVORITE_CHARACTERS } from '../data/acgn';
+
+const allPosts = (await getCollection('posts')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const featuredPost = allPosts.find((p) => p.data.featured) ?? allPosts[0];
+const otherPosts = allPosts.filter((p) => p.id !== featuredPost?.id);
+
+const featuredProjects = PROJECTS.filter((p) => p.featured).slice(0, 4);
+
+function fmtDate(d: Date) {
+  return d.toISOString().slice(0, 10);
+}
+---
+
+<BaseLayout>
+  <HeroShowcase />
+
+  <div class="container">
+    <PetalDivider label="SUMI · ZAKURA" />
+  </div>
+
+  <!-- 01 · 最新札记 -->
+  <section class="section" aria-labelledby="sec-notes">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-index">01 · RECENT NOTES</p>
+          <h2 id="sec-notes" class="section-title">最新札记</h2>
+          <p class="section-desc">记录 Linux 桌面折腾、工程笔记、设计思考与深夜补番随笔（当前为框架占位文章）。</p>
+        </div>
+        <a href="/posts/" class="section-more">
+          <span>查看全部文章</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr));gap:1.6rem;align-items:stretch;">
+        {featuredPost && (
+          <a href={`/posts/${featuredPost.id}/`} class="ink-panel is-interactive featured-post-card">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
+                <span class="chip chip-sakura">{featuredPost.data.category}</span>
+                <span class="mono" style="font-size:0.78rem;color:var(--text-muted);">
+                  {fmtDate(featuredPost.data.pubDate)} · 约 {featuredPost.data.readingMinutes} 分钟
+                </span>
+              </div>
+              <h3 class="featured-post-title">{featuredPost.data.title}</h3>
+              <p class="featured-post-desc" style="margin-top:0.75rem;">
+                {featuredPost.data.description}
+              </p>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;padding-top:0.75rem;border-top:1px dashed var(--border-subtle);">
+              <div class="project-tags">
+                {featuredPost.data.tags.slice(0, 3).map((tag) => (
+                  <span class="chip">#{tag}</span>
+                ))}
+              </div>
+              <span class="mono" style="font-size:0.8rem;color:var(--sakura);">阅读全文 →</span>
+            </div>
+          </a>
+        )}
+
+        <div class="ledger-list" style="display:flex;flex-direction:column;justify-content:center;">
+          {otherPosts.map((post) => (
+            <a href={`/posts/${post.id}/`} class="ledger-row" style="grid-template-columns:96px minmax(0, 1fr) auto;">
+              <span class="ledger-date">{fmtDate(post.data.pubDate)}</span>
+              <div class="ledger-title-wrap">
+                <div class="ledger-title">{post.data.title}</div>
+                <div class="ledger-summary">{post.data.description}</div>
+              </div>
+              <span class="ledger-meta">{post.data.category}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <PetalDivider />
+  </div>
+
+  <!-- 02 · 器物与造物 -->
+  <section class="section" aria-labelledby="sec-projects">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-index">02 · SELECTED WORKS</p>
+          <h2 id="sec-projects" class="section-title">器物与造物</h2>
+          <p class="section-desc">收录 GitHub 上真实存在的扩展与设计仓库，并预留了可直接替换的占位项目槽位。</p>
+        </div>
+        <a href="/projects/" class="section-more">
+          <span>全部项目与配置</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="grid-2">
+        {featuredProjects.map((project) => (
+          <article class="ink-panel is-interactive project-card">
+            <div class="project-card-head">
+              <div>
+                <h3 class="project-name">{project.name}</h3>
+                <p style="font-size:0.84rem;color:var(--sakura);margin-top:0.2rem;">{project.subtitle}</p>
+              </div>
+              <span class:list={['chip', project.placeholder ? 'chip-mauve' : 'chip-sakura']}>
+                {project.status}
+              </span>
+            </div>
+            <p class="project-desc">{project.description}</p>
+            <div class="project-footer">
+              <div class="project-tags">
+                {project.stack.slice(0, 3).map((tech) => (
+                  <span>{tech}</span>
+                ))}
+              </div>
+              {project.repoUrl ? (
+                <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>GitHub ↗</span>
+                </a>
+              ) : (
+                <a href="/projects/" class="project-link">
+                  <span>占位说明 →</span>
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <PetalDivider />
+  </div>
+
+  <!-- 03 · 二次元画卷 -->
+  <section class="section" aria-labelledby="sec-acgn">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-index">03 · ACGN SANCTUARY</p>
+          <h2 id="sec-acgn" class="section-title">二次元画卷</h2>
+          <p class="section-desc">写代码之外的温柔角落：插画展陈、本命人物志与待填写的追番 / Galgame 手账。</p>
+        </div>
+        <a href="/acgn/" class="section-more">
+          <span>进入完整画廊</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="acgn-feature-grid">
+        <div class="art-frame acgn-banner-frame">
+          <div class="art-frame-media">
+            <img
+              src="/images/acgn-shrine-banner.jpg"
+              alt="窗外月夜落樱、桌前有机械键盘与热茶的二次元美少女"
+              loading="lazy"
+            />
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0.75rem 0.35rem 0.2rem;flex-wrap:wrap;">
+            <span style="font-family:var(--font-display);color:var(--text-primary);font-size:0.96rem;">
+              深夜书斋 · 樱落窗台
+            </span>
+            <span class="mono" style="font-size:0.74rem;color:var(--text-muted);">
+              原创占位插画 · 16:9
+            </span>
+          </div>
+        </div>
+
+        <div class="ink-panel" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <blockquote class="acgn-quote">
+              {QUOTE_A.map((line) => (
+                <div>{line}</div>
+              ))}
+            </blockquote>
+
+            <div class="filter-tabs" role="tablist" aria-label="二次元快览切换" style="margin-top:1.1rem;">
+              <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-acgn-tab="chars">本命人物</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-acgn-tab="watching">追番备忘</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-acgn-tab="gal">Galgame</button>
+            </div>
+
+            <div data-acgn-panel="chars" class="acgn-mini-list">
+              {FAVORITE_CHARACTERS.slice(0, 3).map((ch) => (
+                <div class="acgn-mini-item">
+                  <span class="acgn-mini-title">{ch.name}</span>
+                  <span class="acgn-mini-sub">{ch.work}</span>
+                </div>
+              ))}
+            </div>
+
+            <div data-acgn-panel="watching" class="acgn-mini-list" hidden>
+              {ACGN_LOGS.filter((l) => l.kind === '已补完' || l.kind === '追番中').map((log) => (
+                <div class="acgn-mini-item">
+                  <span class="acgn-mini-title">{log.title}</span>
+                  <span class="acgn-mini-sub">{log.kind} · {log.score}</span>
+                </div>
+              ))}
+            </div>
+
+            <div data-acgn-panel="gal" class="acgn-mini-list" hidden>
+              {ACGN_LOGS.filter((l) => l.kind === 'Galgame' || l.kind === '占位示例').map((log) => (
+                <div class="acgn-mini-item">
+                  <span class="acgn-mini-title">{log.title}</span>
+                  <span class="acgn-mini-sub">{log.year} · {log.score}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <PetalDivider />
+  </div>
+
+  <!-- 04 · 素笺一隅 -->
+  <section class="section" aria-labelledby="sec-creed">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-index">04 · CREED &amp; SPEC</p>
+          <h2 id="sec-creed" class="section-title">素笺一隅</h2>
+          <p class="section-desc">从 GitHub 主页延续而来的精神信条与程序员环境档案；完整「妹控二十条」挂轴收录于关于页。</p>
+        </div>
+        <a href="/about/" class="section-more">
+          <span>展开「妹控二十条」挂轴</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="grid-2">
+        <div class="ink-panel">
+          <div style="display:flex;align-items:center;gap:0.6rem;">
+            <PetalSvg size={15} rotate={42} opacity={0.85} />
+            <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--text-primary);letter-spacing:0.08em;">
+              「勇者部六条」
+            </h3>
+            <PetalSvg size={14} rotate={-36} color="var(--sakura-2)" opacity={0.8} />
+          </div>
+          <ul class="rule6-list">
+            {RULE6.map(([num, text]) => (
+              <li class="rule6-item">
+                <span class="rule6-num">{num}</span>
+                <span>{text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="ink-panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
+            <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--text-primary);letter-spacing:0.06em;">
+              路弥的终端档案
+            </h3>
+            <span class="chip chip-mauve">~/spec</span>
+          </div>
+          <div class="spec-rows">
+            {DEV_SPEC.map((row) => (
+              <div class="spec-row">
+                <span class="spec-key">{row.key}</span>
+                <span class="spec-val">{row.val}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const tabs = document.querySelectorAll('[data-acgn-tab]');
+    const panels = document.querySelectorAll('[data-acgn-panel]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-acgn-tab');
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach((p) => {
+          const match = p.getAttribute('data-acgn-panel') === key;
+          p.hidden = !match;
+        });
+      });
+    });
+  })();
+</script>
