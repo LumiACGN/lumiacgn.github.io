@@ -9,7 +9,7 @@ const posts = defineCollection({
     description: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
-    category: z.enum(['工程笔记', '桌面折腾', '设计随笔', '二次元手账', '站点指南']),
+    category: z.enum(['系统与桌面', '后端工程', '前端与工具', 'AI 工程', '站点指南']),
     tags: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
     placeholder: z.boolean().default(true),

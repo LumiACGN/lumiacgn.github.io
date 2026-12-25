@@ -12,93 +12,112 @@ export const SITE = {
   url: 'https://lumiacgn.github.io',
   githubUrl: 'https://github.com/LumiACGN',
   profileRepoUrl: 'https://github.com/LumiACGN/LumiACGN',
-  description: 'LumiACGN · 墨染樱 —— 程序员的静谧书斋与二次元美少女画卷。延续 GitHub 主页「墨夜樱」视觉语言。',
-  subtitle: 'LumiACGN · 写代码的人 · 二次元美少女爱好者',
-  verticalColophon: '二〇二六 · 墨染樱私邸 · 路弥',
-  footerEpigraph: '未曾初恋，却已失恋',
+  description:
+    '路弥 (LumiACGN) 的独立技术站点 —— 开源项目、系统与桌面工程笔记、TIL 代码片段。采用「墨染樱」视觉语言。',
+  subtitle: 'LumiACGN · Software Engineer · 系统工具 / Linux 桌面 / 工程实践',
+  verticalColophon: '二〇二六 · 墨染樱 · 开发者私邸',
+  footerEpigraph: '路弥 · LumiACGN · Code & Craft',
   nav: [
     { label: '首页', href: '/', match: '/' },
-    { label: '札记', href: '/posts/', match: '/posts' },
-    { label: '造物', href: '/projects/', match: '/projects' },
-    { label: '二次元', href: '/acgn/', match: '/acgn' },
+    { label: '博客', href: '/posts/', match: '/posts' },
+    { label: '项目', href: '/projects/', match: '/projects' },
+    { label: '笔记', href: '/notes/', match: '/notes' },
     { label: '关于', href: '/about/', match: '/about' },
   ] satisfies NavItem[],
 };
 
-/** 忠实继承自 LumiACGN/LumiACGN/tools/gen_stage_cards.py 的三句题词 */
-export const EPIGRAPH_LINES = [
-  { pre: '我知道的最温暖的一个字是', hi: '爱' },
-  { pre: '两个字是', hi: '动漫' },
-  { pre: '三个字是', hi: '二次元' },
-] as const;
-
-/** 忠实继承自 LumiACGN/LumiACGN/tools/gen_about_cards.py 的常量文案 */
-export const RULE6: ReadonlyArray<[string, string]> = [
-  ['一：', '要好好打招呼。'],
-  ['二：', '尽量不要放弃。'],
-  ['三：', '要吃好睡好。'],
-  ['四：', '有烦心事要一起商量。'],
-  ['五：', '只要努力了，基本都会有办法。'],
-  ['六：', '不要逞强，自己也要幸福。'],
-];
-
-export const QUOTE_A: readonly string[] = [
-  '她们是点阵、是数据、这种事情我知道。',
-  '那你喜欢的那个女孩又是什么？蛋白质？钙？',
-  '争论是愚蠢的，重要的是充满爱的心。',
-];
-
-export const QUOTE_B: readonly string[] = [
-  '决定现在无聊与否，快乐与否，平凡与否的',
-  '不是现实，是我来决定的。',
-];
-
-export const RULE20: readonly string[] = [
-  '妹妹永远是最重要之人',
-  '享受和妹妹相处的时间',
-  '满足妹妹的任性要求',
-  '再怎么夸奖妹妹也不为过',
-  '妹妹的喜好牢记于心',
-  '妹妹的请求高于一切',
-  '妹妹的生日是最重要的日子',
-  '认真倾听妹妹的每一句话',
-  '全力守护妹妹的笑容',
-  '尊重妹妹的隐私',
-  '不可让妹妹等待/秒回妹妹的消息',
-  '第一时间处理妹妹的烦恼',
-  '避免让妹妹不安的状况',
-  '不惜一切代价保护妹妹',
-  '妹妹的眼泪是最大的失败，绝不允许发生',
-  '不吃光妹妹做的饭菜是不可饶恕的罪行',
-  '妹妹买给自己的东西，从一开始就不存在送人或是扔掉的选择',
-  '妹妹的夸奖是全天下最强的动力',
-  '要永远和妹妹在一起',
-  '保证妹妹永远走在正确的道路上',
-];
-
-export const DEV_SPEC = [
-  { key: '桌面环境', val: 'Linux · niri + Quickshell (Clavis Shell)' },
-  { key: '常用语言', val: 'Python · JavaScript / TypeScript · QML · Bash' },
-  { key: '审美色板', val: '墨夜樱 (#1d1c27 / #f5c2e7 / #cba6f7)' },
-  { key: '当前状态', val: '框架已就绪，占位文案待替换为真实记录' },
-  { key: '站点引擎', val: 'Astro 7 静态构建 · 纯手写 Vanilla CSS' },
-] as const;
+export const HERO_PROFILE_CODE = {
+  filename: 'profile.ts',
+  role: 'Software Engineer',
+  focus: ['Linux Desktop', 'CLI Tooling', 'AI Workflow'],
+  stack: ['Python', 'TypeScript', 'QML', 'Bash'],
+  os: 'Arch Linux · niri + Quickshell',
+  note: '// 视觉延续「墨染樱」，内容专注工程本身',
+} as const;
 
 export const HERO_PORTRAITS = [
   {
     id: 'sakura-girl',
-    label: '墨夜樱 · 绘卷',
+    label: '夜樱',
     src: '/images/hero-sakura-girl.jpg',
-    alt: '墨夜樱月下黑长直二次元美少女插画',
-    caption: '原创占位绘卷 · 檐下月与墨染樱',
+    alt: '月夜樱花下的黑长直二次元少女插画',
+    caption: '墨夜樱 · 主视觉插画',
     seal: '墨樱',
   },
   {
-    id: 'sankarea',
-    label: '散华礼弥 · 珍藏',
-    src: '/images/sankarea.jpg',
-    alt: '散华礼弥与绣球花、和伞的插画',
-    caption: '沿用自 LumiACGN/LumiACGN · 散华礼弥',
-    seal: '礼弥',
+    id: 'coding-desk',
+    label: '书斋',
+    src: '/images/acgn-shrine-banner.jpg',
+    alt: '窗外月夜樱花、桌前机械键盘与代码屏幕的二次元少女',
+    caption: '深夜书斋 · 写代码与落樱',
+    seal: '书斋',
   },
+] as const;
+
+export const TECH_STACK = [
+  {
+    domain: 'Languages',
+    label: '编程语言',
+    items: ['Python', 'TypeScript / JS', 'QML', 'Bash / Zsh', 'Go / Rust (占位)'],
+  },
+  {
+    domain: 'Systems & Linux',
+    label: '系统与桌面',
+    items: ['Arch Linux', 'niri (Wayland)', 'Quickshell', 'Docker', 'systemd'],
+  },
+  {
+    domain: 'Frontend & Web',
+    label: '前端与工具',
+    items: ['Astro', 'Vanilla CSS', 'HTML5 / SVG', 'Vite', 'Shiki'],
+  },
+  {
+    domain: 'Workflow & AI',
+    label: '工程流与 AI',
+    items: ['Git / GitHub Actions', 'Neovim / VS Code', 'Claude Code', 'CLI Tooling'],
+  },
+] as const;
+
+export const WORKSTATION_SPEC = [
+  { key: 'OS', val: 'Arch Linux (x86_64 · Wayland)' },
+  { key: 'Compositor', val: 'niri + Quickshell (Clavis Shell)' },
+  { key: 'Shell Ext', val: 'clavis-lunar-calendar · clavis-ai-usage' },
+  { key: 'Editor', val: 'Neovim / VS Code (占位可替换)' },
+  { key: 'Terminal', val: 'Bash / Zsh · jq · rg · git' },
+  { key: 'Site Engine', val: 'Astro 7 静态构建 · 原生 Vanilla CSS' },
+] as const;
+
+export const EXPERIENCE_TIMELINE = [
+  {
+    period: '2026 — 至今',
+    title: '[占位] 当前方向 / 职位名称',
+    org: '[团队 / 公司 / 独立开发]',
+    summary:
+      '这里预留填写你目前的工程方向、核心负责系统或代表性成果。编辑 src/data/site.ts 即可替换。',
+    tags: ['系统工程', '自动化工具', 'AI 工作流'],
+    placeholder: true,
+  },
+  {
+    period: '2024 — 2026',
+    title: '[占位] 代表性工程经历 / 项目阶段',
+    org: '[项目或组织占位]',
+    summary:
+      '可记录曾经攻克的性能优化、后端架构改造、桌面效率工具开发或团队基础设施建设。',
+    tags: ['Python', 'Linux', 'CLI'],
+    placeholder: true,
+  },
+  {
+    period: '开源起点',
+    title: '[占位] 开源实践与技术积累',
+    org: 'github.com/LumiACGN',
+    summary:
+      '围绕 niri + Quickshell (Clavis Shell) 编写农历日历与 AI 用量看板等本地化小工具，并沉淀设计规范文档。',
+    tags: ['QML', 'SVG', 'GitHub Actions'],
+    placeholder: false,
+  },
+] as const;
+
+export const CONTACT_LINKS = [
+  { label: 'GitHub', value: 'github.com/LumiACGN', href: 'https://github.com/LumiACGN', external: true },
+  { label: 'RSS', value: '/rss.xml', href: '/rss.xml', external: false },
+  { label: 'Email (占位)', value: 'your-email@example.com', href: 'mailto:your-email@example.com', external: false, placeholder: true },
 ] as const;

@@ -1,5 +1,5 @@
 ---
-import { EPIGRAPH_LINES, HERO_PORTRAITS, SITE } from '../data/site';
+import { HERO_PORTRAITS, HERO_PROFILE_CODE, SITE } from '../data/site';
 import HeroAtmosphere from './HeroAtmosphere.astro';
 import PetalSvg from './PetalSvg.astro';
 
@@ -15,9 +15,11 @@ const defaultPortrait = HERO_PORTRAITS[0];
     </aside>
 
     <div class="hero-copy">
-      <div class="hero-path">
-        <span class="tilde">~/</span>
-        <span>lumiacgn.github.io</span>
+      <div class="hero-prompt">
+        <span class="prompt-user">lumi@arch</span>
+        <span class="prompt-sigil">~ $</span>
+        <span>whoami</span>
+        <span class="epigraph-cursor" aria-hidden="true"></span>
       </div>
 
       <h1 class="hero-title">
@@ -40,41 +42,43 @@ const defaultPortrait = HERO_PORTRAITS[0];
 
       <p class="hero-subtitle">{SITE.subtitle}</p>
 
-      <!-- 保留三句打字题词 —— 静态 HTML 直接渲染全文，JS 渐进接管打字循环 -->
-      <div class="hero-epigraph" id="hero-epigraph" aria-label="题词">
-        {EPIGRAPH_LINES.map((line, idx) => (
-          <p class="epigraph-line" data-epigraph-idx={idx} data-pre={line.pre} data-hi={line.hi}>
-            <span class="epi-pre">{line.pre}</span><span class="epi-hi hi">{line.hi}</span>
-          </p>
-        ))}
+      <div class="hero-code-card" aria-label="开发者档案代码片段">
+        <div class="hero-code-head">
+          <span class="hero-code-dots" aria-hidden="true">
+            <i style="background:var(--stamp);"></i>
+            <i style="background:var(--sakura);"></i>
+            <i style="background:var(--mauve);"></i>
+          </span>
+          <span>{HERO_PROFILE_CODE.filename} · readonly</span>
+        </div>
+        <pre class="hero-code-body"><code><span class="tk-kw">export const</span> <span class="tk-key">developer</span> <span class="tk-punc">= &#123;</span>
+  <span class="tk-key">role</span><span class="tk-punc">:</span> <span class="tk-str">'{HERO_PROFILE_CODE.role}'</span><span class="tk-punc">,</span>
+  <span class="tk-key">focus</span><span class="tk-punc">: [</span>{HERO_PROFILE_CODE.focus.map((item, i) => (<><span class="tk-str">'{item}'</span>{i < HERO_PROFILE_CODE.focus.length - 1 && <span class="tk-punc">, </span>}</>))}<span class="tk-punc">],</span>
+  <span class="tk-key">stack</span><span class="tk-punc">: [</span>{HERO_PROFILE_CODE.stack.map((item, i) => (<><span class="tk-str">'{item}'</span>{i < HERO_PROFILE_CODE.stack.length - 1 && <span class="tk-punc">, </span>}</>))}<span class="tk-punc">],</span>
+  <span class="tk-key">os</span><span class="tk-punc">:</span> <span class="tk-str">'{HERO_PROFILE_CODE.os}'</span><span class="tk-punc">,</span>
+<span class="tk-punc">&#125;;</span>
+<span class="tk-com">{HERO_PROFILE_CODE.note}</span></code></pre>
       </div>
 
       <div class="hero-actions">
         <a href="/posts/" class="btn btn-primary">
-          <span>阅读札记</span>
+          <span>技术博客</span>
           <span aria-hidden="true">→</span>
         </a>
-        <a href="/acgn/" class="btn btn-ghost">
-          <span>二次元画卷</span>
+        <a href="/projects/" class="btn btn-ghost">
+          <span>开源项目</span>
         </a>
-        <a href="/about/" class="btn btn-ghost">
-          <span>关于路弥</span>
+        <a href="/notes/" class="btn btn-ghost">
+          <span>TIL 笔记</span>
         </a>
       </div>
 
-      <div class="hero-status">
-        <span class="hero-status-item">
-          <span class="hero-status-key">theme</span>
-          <span>墨夜樱 / 素笺樱</span>
-        </span>
-        <span class="hero-status-item">
-          <span class="hero-status-key">stack</span>
-          <span>Astro 7 · Vanilla CSS</span>
-        </span>
-        <span class="hero-status-item">
-          <span class="hero-status-key">stage</span>
-          <span>框架占位预览版</span>
-        </span>
+      <div class="hero-shortcuts">
+        <span class="hero-shortcut-item"><kbd>⌘K</kbd> 全局搜索</span>
+        <span class="hero-shortcut-item"><kbd>T</kbd> 切换昼夜主题</span>
+        <a href="/rss.xml" class="hero-shortcut-item" style="color:var(--text-secondary);">
+          <kbd>RSS</kbd> 订阅更新
+        </a>
       </div>
     </div>
 
@@ -98,7 +102,7 @@ const defaultPortrait = HERO_PORTRAITS[0];
 
       <div class="portrait-caption-row">
         <span id="hero-portrait-caption" class="portrait-caption">{defaultPortrait.caption}</span>
-        <div class="portrait-switcher" role="group" aria-label="切换主视觉插画">
+        <div class="portrait-switcher" role="group" aria-label="切换右侧氛围插画">
           {HERO_PORTRAITS.map((p, idx) => (
             <button
               type="button"
@@ -120,7 +124,6 @@ const defaultPortrait = HERO_PORTRAITS[0];
 
 <script is:inline>
   (() => {
-    // 1. 立绘切换（墨夜樱 / 散华礼弥）
     const img = document.getElementById('hero-portrait-img');
     const caption = document.getElementById('hero-portrait-caption');
     const seal = document.getElementById('hero-portrait-seal');
@@ -148,74 +151,5 @@ const defaultPortrait = HERO_PORTRAITS[0];
         });
       });
     });
-
-    // 2. 三句打字题词 —— 若用户开启减少动态，直接保留完整静态全文
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const container = document.getElementById('hero-epigraph');
-    if (reduced || !container) return;
-
-    const lineEls = Array.from(container.querySelectorAll('.epigraph-line'));
-    const data = lineEls.map((el) => ({
-      el,
-      preEl: el.querySelector('.epi-pre'),
-      hiEl: el.querySelector('.epi-hi'),
-      pre: el.getAttribute('data-pre') || '',
-      hi: el.getAttribute('data-hi') || '',
-    }));
-
-    const cursor = document.createElement('span');
-    cursor.className = 'epigraph-cursor';
-    cursor.setAttribute('aria-hidden', 'true');
-
-    // 先显示第一遍完整，延迟 1.2s 后进入轻柔打字循环，保证首屏截图和初读体验完整清晰
-    let timer;
-    const clearLines = () => {
-      data.forEach((d) => {
-        if (d.preEl) d.preEl.textContent = '';
-        if (d.hiEl) d.hiEl.textContent = '';
-      });
-    };
-
-    const runCycle = () => {
-      clearLines();
-      let li = 0;
-      let ci = 0;
-
-      const step = () => {
-        if (li >= data.length) {
-          timer = setTimeout(runCycle, 4200);
-          return;
-        }
-        const cur = data[li];
-        const total = cur.pre.length + cur.hi.length;
-        cur.el.appendChild(cursor);
-
-        if (ci <= cur.pre.length) {
-          if (cur.preEl) cur.preEl.textContent = cur.pre.slice(0, ci);
-          if (cur.hiEl) cur.hiEl.textContent = '';
-        } else {
-          if (cur.preEl) cur.preEl.textContent = cur.pre;
-          if (cur.hiEl) cur.hiEl.textContent = cur.hi.slice(0, ci - cur.pre.length);
-        }
-
-        ci += 1;
-        if (ci > total) {
-          li += 1;
-          ci = 0;
-          timer = setTimeout(step, 380);
-        } else {
-          timer = setTimeout(step, 88);
-        }
-      };
-
-      step();
-    };
-
-    // 首屏直接挂上闪烁光标，8 秒后开始轻柔重打循环
-    const last = data[data.length - 1];
-    if (last) last.el.appendChild(cursor);
-    timer = setTimeout(runCycle, 8000);
-
-    window.addEventListener('pagehide', () => clearTimeout(timer), { once: true });
   })();
 </script>

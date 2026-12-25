@@ -12,7 +12,7 @@
         id="cmdk-input"
         type="search"
         class="cmdk-input"
-        placeholder="搜索文章、项目、页面或命令..."
+        placeholder="搜索博客、TIL 笔记、项目或快捷命令..."
         autocomplete="off"
         spellcheck="false"
       />
@@ -83,7 +83,7 @@
     function renderList() {
       if (!resultsEl) return;
       if (filtered.length === 0) {
-        resultsEl.innerHTML = '<div style="padding:1.6rem 1rem;text-align:center;color:var(--text-muted);font-size:0.9rem;">未找到匹配条目，试试「墨染樱」或「Clavis」。</div>';
+        resultsEl.innerHTML = '<div style="padding:1.6rem 1rem;text-align:center;color:var(--text-muted);font-size:0.9rem;">未找到匹配条目，试试「niri」、「Python」或「CSS」。</div>';
         return;
       }
 

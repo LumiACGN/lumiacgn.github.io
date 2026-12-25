@@ -1,62 +1,59 @@
 ---
-title: "站点使用与内容替换指南（快速上手占位框架）"
-description: "如何增删 Markdown 文章、修改项目与二次元画廊数据、替换本地插画，以及发布到 lumiacgn.github.io。"
-pubDate: 2026-11-15
+title: "站点使用与内容替换指南（Astro 7 + 墨染樱框架）"
+description: "说明如何增删博客 Markdown、更新项目与 TIL 笔记、调整技术栈与部署到 GitHub Pages。"
+pubDate: 2026-11-18
 category: "站点指南"
-tags: ["Astro", "GitHub Pages", "指南"]
+tags: ["Astro", "GitHub Pages", "文档"]
 featured: false
 placeholder: true
 readingMinutes: 3
 ---
 
-> 这篇指南会在你正式接管站点前留在列表里；替换完所有占位内容后，可以随时删除它。
+> 本篇为框架自带指南，当你把各处占位数据替换成真实内容后，随时可以删除或保留作备忘。
 
-整个站点的结构非常直白：**内容与数据全部集中在 `src/content/` 与 `src/data/`，样式全在手写的 `src/styles/` 里**，没有复杂的黑盒配置。
+整个站点的定位非常明确：**视觉上保留「墨染樱」二次元氛围，内容架构 100% 服务程序员个人站**（技术博客 / 开源项目 / TIL 代码笔记 / 关于与工作台）。
 
-## 常用目录速查
+## 目录与数据真源速查
 
 | 路径 | 用途 |
 | --- | --- |
-| `src/content/posts/*.md` | 博客文章与笔记（新增 `.md` 文件即自动生成页面、RSS 与搜索索引） |
-| `src/data/site.ts` | 站点标题、副标题、导航、题词三句、勇者部六条与妹控二十条 |
-| `src/data/projects.ts` | 「造物」页与首页展示的开源项目 / dotfiles 列表 |
-| `src/data/acgn.ts` | 「二次元」画廊、本命人物志与追番 / Galgame 手账 |
-| `public/images/` | 本地插画素材（替换同名图片或修改 `src/data/acgn.ts` 即可） |
+| `src/content/posts/*.md` | 长文技术博客（新增 `.md` 即自动生成页面、RSS 与搜索索引） |
+| `src/data/site.ts` | 站点标题、导航、Hero `profile.ts` 卡片、技术栈、工作台与时间线 |
+| `src/data/projects.ts` | 开源项目与桌面配置列表（已填入你 GitHub 上 4 个真实仓库） |
+| `src/data/notes.ts` | TIL 碎片笔记与可一键复制的代码片段库 |
+| `public/images/` | 装饰性主视觉插画（覆盖同名文件即可换图） |
 | `src/styles/tokens.css` | 「墨夜樱 / 素笺樱」全套颜色与字体令牌 |
 
 ## 本地预览与构建
 
 ```bash
 npm install
-npm run dev      # 本地热更新预览
-npm run build    # 构建静态产物至 dist/
+npm run dev      # 本地热更新开发服务器
+npm run build    # 构建纯静态产物至 dist/
+npm run preview  # 预览 dist/ 构建结果
 ```
 
-## 新增一篇文章
+## 快捷键与效率交互
 
-在 `src/content/posts/` 下新建例如 `my-first-note.md`：
+- **`⌘K` / `Ctrl+K`**：呼出全局命令面板，即时检索博客、TIL 笔记、项目与快捷命令。
+- **`T`**：在页面任意非输入位置按 `T`，快速切换 **墨夜樱（暗色）/ 素笺樱（浅色）** 主题。
+- **代码块复制**：博客详情页与 `/notes/` 代码片段均内置语言标与一键复制按钮。
+
+## 新增博客文章
+
+在 `src/content/posts/` 下新建 `.md` 文件：
 
 ```markdown
 ---
-title: "我的第一篇正式笔记"
-description: "一句简洁的摘要，会显示在目录行与 SEO 描述里。"
+title: "我的第一篇正式技术文章"
+description: "一句精炼摘要，显示在列表与 SEO meta description 中。"
 pubDate: 2027-01-01
-category: "工程笔记"
-tags: ["Rust", "CLI"]
+category: "后端工程"
+tags: ["Go", "SQLite"]
 featured: false
 placeholder: false
-readingMinutes: 5
+readingMinutes: 6
 ---
-
-正文支持完整的 Markdown、表格与 Shiki 双主题代码高亮。
 ```
 
-把 `placeholder` 设为 `false` 后，文章顶部的占位提示框会自动消失。
-
-## 发布到 GitHub Pages
-
-当前 `https://lumiacgn.github.io/` 还没有对应的 `LumiACGN/lumiacgn.github.io` 仓库（旧仓库已更名为 `fefw-wiki`）。推送前只需：
-
-1. 在 GitHub 上新建公开仓库 **`LumiACGN/lumiacgn.github.io`**；
-2. 将本地仓库关联为 `origin` 并推送到 `main`；
-3. 在仓库 **Settings → Pages → Source** 选择 **GitHub Actions**，仓库自带的 `.github/workflows/deploy.yml` 会自动构建并部署。
+将 `placeholder` 改为 `false` 后，正文顶部的占位提示条会自动隐藏。

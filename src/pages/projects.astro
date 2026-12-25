@@ -4,15 +4,21 @@ import PetalDivider from '../components/PetalDivider.astro';
 import { PROJECTS } from '../data/projects';
 
 const categories = ['全部', '开源项目', '桌面配置', '占位示例'];
+
+function dotClass(lang: string) {
+  if (lang === 'Python') return 'lang-dot is-mauve';
+  if (lang === 'HTML') return 'lang-dot is-deep';
+  return 'lang-dot';
+}
 ---
 
-<BaseLayout title="造物" description="LumiACGN 的开源项目、Clavis Shell 桌面扩展与预留占位槽位。">
+<BaseLayout title="项目" description="LumiACGN 的开源项目、Clavis Shell 桌面扩展与工程占位槽位。">
   <section class="page-banner">
     <div class="container">
-      <p class="page-banner-kicker">~/projects · WORKSHOP</p>
-      <h1>器物与造物</h1>
+      <p class="page-banner-kicker">~/projects · OPEN SOURCE</p>
+      <h1>开源与项目</h1>
       <p class="page-banner-desc">
-        这里列出了 GitHub 上真实公开的仓库，以及两个预留给你填写主力作品的占位槽位。编辑 <code>src/data/projects.ts</code> 即可更新。
+        这里列出了 GitHub 上真实公开的仓库，以及两个预留给你填写主力工程项目的占位槽位。编辑 <code>src/data/projects.ts</code> 即可更新。
       </p>
     </div>
   </section>
@@ -47,11 +53,23 @@ const categories = ['全部', '开源项目', '桌面配置', '占位示例'];
 
             <p class="project-desc">{project.description}</p>
 
+            <ul class="project-highlights">
+              {project.highlights.map((hl) => (
+                <li>{hl}</li>
+              ))}
+            </ul>
+
             <div class="project-footer">
-              <div class="project-tags">
-                {project.stack.map((tech) => (
-                  <span class="chip" style="padding:0.12rem 0.48rem;">{tech}</span>
-                ))}
+              <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+                <span class="lang-badge">
+                  <span class={dotClass(project.language)} aria-hidden="true"></span>
+                  <span>{project.language}</span>
+                </span>
+                <div class="project-tags">
+                  {project.stack.filter((tech) => tech !== project.language).map((tech) => (
+                    <span class="chip" style="padding:0.12rem 0.48rem;">{tech}</span>
+                  ))}
+                </div>
               </div>
               <div style="display:flex;gap:0.85rem;">
                 {project.demoUrl && (

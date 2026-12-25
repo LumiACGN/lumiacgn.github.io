@@ -1,13 +1,19 @@
 # 路弥 · 墨染樱 (`lumiacgn.github.io`)
 
-基于 **Astro 7（静态输出）+ 纯手写 Vanilla CSS** 构建的程序员独立个人站与二次元画卷。视觉规范严格延续 [LumiACGN/LumiACGN](https://github.com/LumiACGN/LumiACGN) 的「墨夜樱」设计系统（`.claude/skills/profile-readme-design/`）。
+基于 **Astro 7（静态输出）+ 纯手写 Vanilla CSS** 构建的程序员独立个人站：**视觉风格延续「墨染樱」二次元氛围，内容架构 100% 聚焦工程本身**（技术博客 / 开源项目 / TIL 笔记 / 工作台）。
 
-## 设计特色
+视觉色板与基础规范继承自 [LumiACGN/LumiACGN](https://github.com/LumiACGN/LumiACGN)（`.claude/skills/profile-readme-design/`）。
 
-- **单一色系克制美学**：严格遵循「主色樱粉 / 辅色 mauve / 强调深樱与朱印」纪律，支持 **墨夜樱（暗色）** 与 **素笺樱（浅色）** 无闪烁双主题切换。
-- **签名级视觉元素**：复刻 GitHub 主页的月晕、墨痕、樱枝、凹口樱瓣 SVG、双发丝线墨纸面板、三句打字题词、「勇者部六条」、「喜欢的句子」以及「妹控二十条」和风挂轴。
-- **程序员友好**：原生 `⌘K` 全局命令搜索面板、Shiki 双主题（Catppuccin Mocha / Latte）代码高亮、代码块语言标签与一键复制、阅读进度条、Sticky 卷目 TOC、RSS 订阅与自动 Sitemap。
-- **零 TailwindCSS**：全部样式为模块化原生 CSS（`src/styles/`），易于理解、维护与定制。
+## 核心特性
+
+- **视觉是二次元，内容是程序员**：
+  - 延续「墨夜樱（暗色）/ 素笺樱（浅色）」单色系纪律、月晕樱枝飘落 SVG、双发丝线墨纸面板与二次元氛围插画切换（`夜樱` / `书斋`）。
+  - 核心内容聚焦：`profile.ts` 代码名片、技术博客、开源项目（含语言指示点与技术亮点）、TIL 代码片段库（带锚点与一键复制）、技术栈矩阵、经历时间线与开发环境 `/uses`。
+- **开发者体验**：
+  - `⌘K` / `Ctrl+K` 全局命令面板，一键检索博客、TIL 笔记、项目与快捷动作。
+  - `T` 快捷键即时切换昼夜主题（无首屏闪烁）。
+  - Shiki 双主题（Catppuccin Mocha / Latte）代码高亮、代码块语言标题栏与一键复制、Sticky 卷目 TOC、阅读进度条、RSS 与 Sitemap。
+- **零 TailwindCSS**：全部样式采用原生模块化 CSS（`src/styles/`）。
 
 ## 目录地图
 
@@ -17,18 +23,18 @@ lumiacgn.github.io/
 ├── public/
 │   ├── .nojekyll                  # 确保 _astro/ 静态资源被 GitHub Pages 原样提供
 │   ├── favicon.svg                # 自适应明暗主题的樱瓣图标
-│   └── images/                    # 本地插画素材（替换同名文件即可换图）
+│   └── images/                    # 氛围插画（hero-sakura-girl.jpg / acgn-shrine-banner.jpg）
 ├── src/
 │   ├── content.config.ts          # Astro 7 内容集合配置
-│   ├── content/posts/             # Markdown 博客文章（当前为 4 篇占位示例）
+│   ├── content/posts/             # 技术博客 Markdown（4 篇占位示例）
 │   ├── data/
-│   │   ├── site.ts                # 站点信息、导航、题词、勇者部六条、妹控二十条
-│   │   ├── projects.ts            # 项目与桌面扩展列表
-│   │   └── acgn.ts                # 二次元画廊、本命人物与追番 / Galgame 手账
+│   │   ├── site.ts                # 导航、profile.ts 名片、技术栈、工作台与时间线
+│   │   ├── projects.ts            # 开源项目列表（含 4 个真实仓库 + 2 个占位槽位）
+│   │   └── notes.ts               # TIL 碎片笔记与代码片段库（6 条占位示例）
 │   ├── styles/                    # tokens / base / layout / components / prose
-│   ├── components/                # 顶栏、页脚、Hero、命令面板、花瓣组件等
-│   ├── layouts/BaseLayout.astro   # 全局 HTML 骨架与防闪烁主题脚本
-│   └── pages/                     # 首页、札记、文章详情、造物、二次元、关于、404、RSS、搜索索引
+│   ├── components/                # 顶栏、页脚、Hero、命令面板、氛围 SVG 等
+│   ├── layouts/BaseLayout.astro   # 全局骨架与零闪烁主题脚本
+│   └── pages/                     # 首页、博客、详情、项目、TIL 笔记、关于、404、RSS、搜索索引
 └── NOTICE                         # 字体与开源组件署名
 ```
 
@@ -43,19 +49,20 @@ npm run preview  # 本地预览构建产物
 
 ## 如何替换占位内容
 
-1. **增删文章**：编辑或删除 `src/content/posts/` 下的占位 `.md` 文件，新增文章并将 frontmatter 的 `placeholder` 设为 `false` 即可移除顶部占位提示。
-2. **修改站点文案与信条**：编辑 `src/data/site.ts`。
-3. **更新项目列表**：编辑 `src/data/projects.ts`（已填入你的真实仓库 `clavis-lunar-calendar`、`clavis-ai-usage`、`LumiACGN`、`fefw-wiki`，外加两个占位槽位）。
-4. **更新二次元画廊与手账**：编辑 `src/data/acgn.ts`，并将新插画放入 `public/images/`。
+1. **技术博客**：增删 `src/content/posts/*.md`，并将 frontmatter 的 `placeholder` 设为 `false`。
+2. **开源项目**：编辑 `src/data/projects.ts`（已包含 `clavis-lunar-calendar`、`clavis-ai-usage`、`LumiACGN`、`fefw-wiki` 及两个占位槽位）。
+3. **TIL 笔记与片段**：编辑 `src/data/notes.ts`。
+4. **个人简介、技术栈与时间线**：编辑 `src/data/site.ts`。
+5. **主视觉氛围图**：覆盖 `public/images/` 下同名文件即可。
 
 ## 发布到 GitHub Pages
 
-目前 `https://lumiacgn.github.io/` 返回 404（原仓库已更名为 `fefw-wiki`）。当你准备好上线时：
+目前 `https://lumiacgn.github.io/` 返回 404（原同名仓库已更名为 `fefw-wiki`）。准备好上线时：
 
 1. 在 GitHub 上新建公开仓库 **`LumiACGN/lumiacgn.github.io`**；
-2. 在本地执行：
+2. 推送本地 `main` 分支：
    ```bash
    git remote add origin https://github.com/LumiACGN/lumiacgn.github.io.git
    git push -u origin main
    ```
-3. 打开仓库 **Settings → Pages → Build and deployment → Source**，选择 **GitHub Actions**，等待工作流自动完成部署即可访问 `https://lumiacgn.github.io/`。
+3. 在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions** 即可自动部署。

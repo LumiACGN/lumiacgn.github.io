@@ -54,8 +54,8 @@ function isActive(match?: string) {
         type="button"
         id="theme-toggle-btn"
         class="icon-btn"
-        aria-label="切换 墨夜樱 / 素笺樱 主题"
-        title="切换明暗主题"
+        aria-label="切换 墨夜樱 / 素笺樱 主题 (快捷键 T)"
+        title="切换明暗主题 (T)"
       >
         <svg class="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4" />
@@ -147,6 +147,16 @@ function isActive(match?: string) {
     };
     window.__toggleLumiTheme = toggleTheme;
     themeBtn?.addEventListener('click', toggleTheme);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (e.target && e.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target?.isContentEditable) return;
+      if (e.key.toLowerCase() === 't') {
+        const cmdkOpen = document.getElementById('cmdk-backdrop')?.classList.contains('is-open');
+        if (!cmdkOpen) toggleTheme();
+      }
+    });
 
     const menuBtn = document.getElementById('mobile-menu-btn');
     const drawer = document.getElementById('mobile-drawer');

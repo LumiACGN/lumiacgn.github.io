@@ -1,29 +1,29 @@
 ---
 title: "niri + Quickshell 折腾手记：为 Clavis Shell 写农历与 AI 用量看板"
-description: "这是一篇框架占位示例文章，用于展示代码高亮、目录跳转、双主题对比与工程笔记排版。"
+description: "梳理 clavis-lunar-calendar 与 clavis-ai-usage 的架构取舍、状态采集思路与无侵入 overlay 安装实践。"
 pubDate: 2026-12-20
-category: "桌面折腾"
+category: "系统与桌面"
 tags: ["niri", "Quickshell", "Linux", "Python"]
 featured: true
 placeholder: true
 readingMinutes: 6
 ---
 
-> 本文为站点框架的 **占位示例文章**，内容围绕你 GitHub 上的真实项目 `clavis-lunar-calendar` 与 `clavis-ai-usage` 编写，方便直观预览技术长文排版。正式写作时直接编辑或删除即可。
+> 本文为站点框架的 **占位示例技术文章**，围绕你 GitHub 上的真实仓库 `clavis-lunar-calendar` 与 `clavis-ai-usage` 编写，用于预览代码块高亮、目录跳转与长文排版。正式写作时直接编辑或替换即可。
 
-在 Wayland 平铺合成器里，把日常桌面磨成趁手的「书斋」是一件很有治愈感的事情。无论是农历节气还是各家 API 的 Token 余额，如果能安静地收进侧边栏，就不用在浏览器标签页之间反复横跳。
+在 Wayland 平铺合成器下，把日常高频信息安静地收进侧边栏，比在浏览器里常驻五六个监控标签页高效得多。无论是本地农历节气，还是各家 LLM API 的 Token 余额与缓存命中率，只要接口边界清晰，都可以用轻量扩展接入。
 
-## 设计目标与克制原则
+## 工程目标与克制原则
 
-给桌面 shell 写扩展时，最重要的不是塞满花哨的组件，而是保持低打扰与主题一致：
+给桌面 shell 写扩展时，最重要的是保持低打扰与可回滚：
 
 1. **零多余网络请求**：`clavis-lunar-calendar` 坚持纯本地计算，离线也能给出准确的农历日、二十四节气和法定「休 / 班」角标。
-2. **跟随系统色板**：所有前景色与强调色尽量取主题 token，让明暗切换浑然一体。
-3. **不侵入上游仓库**：通过 overlay + 安装脚本管理，方便跟着上游更新。
+2. **跟随系统色板**：所有前景色与强调色取自主题 token，确保明暗切换一致。
+3. **不侵入上游仓库**：通过 overlay + 安装脚本同步补丁，方便上游更新时重新应用。
 
-## 后端采集脚本示例（Python）
+## 后端采集模型示例（Python）
 
-下面是 `clavis-ai-usage` 风格的聚合思路示意，用来验证本站在 **墨夜樱（Catppuccin Mocha）** 与 **素笺樱（Catppuccin Latte）** 两种模式下的 Shiki 代码高亮对比度：
+下面是 `clavis-ai-usage` 风格的快照聚合结构，同时用于验证 **墨夜樱（Catppuccin Mocha）** 与 **素笺樱（Catppuccin Latte）** 两种主题下的 Shiki 代码高亮对比度：
 
 ```python
 from dataclasses import dataclass
@@ -49,9 +49,9 @@ def format_badge(snap: UsageSnapshot) -> str:
     return f"{snap.provider}: {snap.cost_usd:.2f} USD · cache {snap.cache_ratio}%"
 ```
 
-### 在 QML 中消费状态
+### 在 QML 界面层绑定精简字段
 
-在界面层，只需绑定精简的字段即可保持丝滑的渲染帧率：
+界面层只消费格式化后的只读字段，避免在渲染线程里做重计算：
 
 ```qml
 Text {
@@ -66,7 +66,7 @@ Text {
 
 ## 安装器安全检查清单
 
-在跑任何桌面 overlay 同步前，先提供 `--dry-run` 是一个非常舒服的习惯：
+跑任何桌面 overlay 同步脚本前，默认提供 `--dry-run` 是最稳妥的工程习惯：
 
 ```bash
 git clone https://github.com/LumiACGN/clavis-lunar-calendar.git
@@ -81,4 +81,4 @@ cd clavis-lunar-calendar
 | `clavis-lunar-calendar` | 本地历法计算 | 农历、节气、休/班角标、跨零点刷新 |
 | `clavis-ai-usage` | `ai-usagebar` / `ccusage` | 多供应商配额、历史堆叠柱状图、缓存命中率 |
 
-后续这里可以替换为你真实踩坑记录过的 niri 键位表、Quickshell 性能排查与 dotfiles 架构图。
+后续这里可以继续补充 niri 键位映射表、Quickshell 内存占用排查以及自动化 dotfiles 管理流程。
