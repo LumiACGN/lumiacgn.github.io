@@ -7,7 +7,7 @@
 ## 核心特性
 
 - **视觉是二次元，内容是程序员**：
-  - 延续「墨夜樱（暗色）/ 素笺樱（浅色）」单色系纪律、月晕樱枝飘落 SVG、双发丝线墨纸面板与二次元氛围插画切换（`夜樱` / `书斋`）。
+  - 延续「墨夜樱（暗色）/ 素笺樱（浅色）」单色系纪律、月晕樱枝飘落 SVG、双发丝线墨纸面板与自选二次元氛围插画切换（`晴昼` / `夜色` / `花束`）。
   - 核心内容聚焦：`profile.ts` 代码名片、技术博客、开源项目（含语言指示点与技术亮点）、TIL 代码片段库（带锚点与一键复制）、技术栈矩阵、经历时间线与开发环境 `/uses`。
 - **开发者体验**：
   - `⌘K` / `Ctrl+K` 全局命令面板，一键检索博客、TIL 笔记、项目与快捷动作。
@@ -23,7 +23,7 @@ lumiacgn.github.io/
 ├── public/
 │   ├── .nojekyll                  # 确保 _astro/ 静态资源被 GitHub Pages 原样提供
 │   ├── favicon.svg                # 自适应明暗主题的樱瓣图标
-│   └── images/                    # 氛围插画（hero-sakura-girl.jpg / acgn-shrine-banner.jpg）
+│   └── images/                    # 自选插画（hero-portrait.jpg / hero-night.jpg / hero-bouquet.jpg）
 ├── src/
 │   ├── content.config.ts          # Astro 7 内容集合配置
 │   ├── content/posts/             # 技术博客 Markdown（4 篇占位示例）

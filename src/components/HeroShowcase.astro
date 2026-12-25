@@ -91,6 +91,7 @@ const defaultPortrait = HERO_PORTRAITS[0];
             id="hero-portrait-img"
             src={defaultPortrait.src}
             alt={defaultPortrait.alt}
+            style={`object-position:${defaultPortrait.pos};`}
             loading="eager"
             decoding="async"
           />
@@ -111,6 +112,7 @@ const defaultPortrait = HERO_PORTRAITS[0];
               data-alt={p.alt}
               data-caption={p.caption}
               data-seal={p.seal}
+              data-pos={p.pos}
               aria-pressed={idx === 0 ? 'true' : 'false'}
             >
               {p.label}
@@ -135,11 +137,13 @@ const defaultPortrait = HERO_PORTRAITS[0];
         const alt = btn.getAttribute('data-alt');
         const cap = btn.getAttribute('data-caption');
         const s = btn.getAttribute('data-seal');
+        const pos = btn.getAttribute('data-pos');
         if (!img || !src) return;
         img.style.opacity = '0.25';
         setTimeout(() => {
           img.src = src;
           img.alt = alt || '';
+          if (pos) img.style.objectPosition = pos;
           if (caption && cap) caption.textContent = cap;
           if (seal && s) seal.textContent = s;
           img.style.opacity = '1';

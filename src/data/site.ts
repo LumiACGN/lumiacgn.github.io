@@ -37,20 +37,31 @@ export const HERO_PROFILE_CODE = {
 
 export const HERO_PORTRAITS = [
   {
-    id: 'sakura-girl',
-    label: '夜樱',
-    src: '/images/hero-sakura-girl.jpg',
-    alt: '月夜樱花下的黑长直二次元少女插画',
-    caption: '墨夜樱 · 主视觉插画',
-    seal: '墨樱',
+    id: 'portrait',
+    label: '晴昼',
+    src: '/images/hero-portrait.jpg',
+    alt: '个人收藏二次元角色立绘',
+    caption: '个人收藏 · 晴昼',
+    seal: '路弥',
+    pos: 'center 14%',
   },
   {
-    id: 'coding-desk',
-    label: '书斋',
-    src: '/images/acgn-shrine-banner.jpg',
-    alt: '窗外月夜樱花、桌前机械键盘与代码屏幕的二次元少女',
-    caption: '深夜书斋 · 写代码与落樱',
-    seal: '书斋',
+    id: 'night',
+    label: '夜色',
+    src: '/images/hero-night.jpg',
+    alt: '暗夜蓝光下的二次元少女侧影',
+    caption: '个人收藏 · 夜色',
+    seal: '墨樱',
+    pos: '54% 22%',
+  },
+  {
+    id: 'bouquet',
+    label: '花束',
+    src: '/images/hero-bouquet.jpg',
+    alt: '手持向日葵花束的二次元少女插画',
+    caption: '个人收藏 · 花束',
+    seal: '素笺',
+    pos: 'center 18%',
   },
 ] as const;
 

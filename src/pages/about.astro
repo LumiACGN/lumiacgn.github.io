@@ -25,14 +25,44 @@ import {
   <section class="section-tight" style="padding-top:0;">
     <div class="container">
       <div class="ink-panel" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr));gap:2rem;align-items:center;">
-        <div class="art-frame">
-          <div class="art-frame-media" style="aspect-ratio:16/10;">
-            <img
-              src="/images/acgn-shrine-banner.jpg"
-              alt="窗外是月夜樱花、桌前是机械键盘与代码屏幕的深夜书斋插画"
-              loading="eager"
-              style="object-position:center 30%;"
-            />
+        <div style="display:flex;flex-direction:column;gap:0.7rem;">
+          <div class="art-frame">
+            <div class="art-frame-media" style="aspect-ratio:16/10;">
+              <img
+                id="about-visual-img"
+                src="/images/hero-night.jpg"
+                alt="暗夜蓝光下的二次元少女侧影"
+                loading="eager"
+                style="object-position:center 24%;"
+              />
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.65rem;flex-wrap:wrap;">
+            <span id="about-visual-caption" class="portrait-caption">个人收藏 · 夜色</span>
+            <div class="portrait-switcher" role="group" aria-label="切换关于页插画">
+              <button
+                type="button"
+                class="portrait-switch-btn is-active"
+                data-about-src="/images/hero-night.jpg"
+                data-about-alt="暗夜蓝光下的二次元少女侧影"
+                data-about-caption="个人收藏 · 夜色"
+                data-about-pos="center 24%"
+                aria-pressed="true"
+              >
+                夜色
+              </button>
+              <button
+                type="button"
+                class="portrait-switch-btn"
+                data-about-src="/images/hero-bouquet.jpg"
+                data-about-alt="手持向日葵花束的二次元少女插画"
+                data-about-caption="个人收藏 · 花束"
+                data-about-pos="center 16%"
+                aria-pressed="false"
+              >
+                花束
+              </button>
+            </div>
           </div>
         </div>
 
@@ -167,3 +197,33 @@ import {
     </div>
   </section>
 </BaseLayout>
+
+<script is:inline>
+  (() => {
+    const img = document.getElementById('about-visual-img');
+    const caption = document.getElementById('about-visual-caption');
+    const btns = document.querySelectorAll('[data-about-src]');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-about-src');
+        const alt = btn.getAttribute('data-about-alt');
+        const cap = btn.getAttribute('data-about-caption');
+        const pos = btn.getAttribute('data-about-pos');
+        if (!img || !src) return;
+        img.style.opacity = '0.25';
+        setTimeout(() => {
+          img.src = src;
+          img.alt = alt || '';
+          if (pos) img.style.objectPosition = pos;
+          if (caption && cap) caption.textContent = cap;
+          img.style.opacity = '1';
+        }, 120);
+        btns.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+      });
+    });
+  })();
+</script>
