@@ -19,7 +19,7 @@ export const hastHeadingAnchors = defineHastPlugin({
           href: `#${id}`,
           ariaLabel: '复制本节链接',
         },
-        children: [{ type: 'text', value: '#' }],
+        children: [],
       });
     },
   },

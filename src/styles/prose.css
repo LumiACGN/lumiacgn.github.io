@@ -127,6 +127,10 @@
   transition: opacity 0.16s ease, color 0.16s ease;
 }
 
+.heading-anchor::before {
+  content: '#';
+}
+
 .prose h2:hover .heading-anchor,
 .prose h3:hover .heading-anchor,
 .heading-anchor:focus-visible {

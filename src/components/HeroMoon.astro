@@ -1,0 +1,44 @@
+---
+/** Hero 随容器定位的月晕与樱枝 SVG —— 避免整宽背景被立绘框遮挡或在窄屏被裁切 */
+---
+
+<svg
+  class="hero-moon"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 320 260"
+  aria-hidden="true"
+>
+  <defs>
+    <radialGradient id="lumiMoonGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" style="stop-color: var(--moon-glow); stop-opacity: var(--moon-glow-op);" />
+      <stop offset=".55" style="stop-color: var(--moon-glow); stop-opacity: 0.08;" />
+      <stop offset="1" style="stop-color: var(--moon-glow); stop-opacity: 0;" />
+    </radialGradient>
+    <path
+      id="heroMoonPetal"
+      d="M0,10 C-6,6 -9,1 -8,-4 C-7.4,-8 -3.5,-9.5 -1.6,-6.8 C-1,-5.6 1,-5.6 1.6,-6.8 C3.5,-9.5 7.4,-8 8,-4 C9,1 6,6 0,10 Z"
+    />
+  </defs>
+
+  <!-- 月与光晕 -->
+  <circle cx="170" cy="120" r="145" fill="url(#lumiMoonGlow)" />
+  <circle cx="170" cy="120" r="58" style="fill: var(--moon-outer); opacity: var(--moon-outer-op);" />
+  <circle cx="170" cy="120" r="50" style="fill: var(--moon-inner); opacity: var(--moon-inner-op);" />
+
+  <!-- 右上樱枝（线宽递减） -->
+  <path d="M320,10 C 270,28 228,54 188,88" style="stroke: var(--branch);" stroke-width="8" fill="none" stroke-linecap="round" />
+  <path d="M206,74 C 176,98 148,122 120,150" style="stroke: var(--branch);" stroke-width="5" fill="none" stroke-linecap="round" />
+  <path d="M238,52 C 224,66 212,82 204,102" style="stroke: var(--branch-fine);" stroke-width="2.6" fill="none" stroke-linecap="round" />
+  <path d="M168,108 C 156,118 148,132 142,148" style="stroke: var(--branch-fine);" stroke-width="2" fill="none" stroke-linecap="round" />
+
+  <!-- 枝上花簇 7 朵 -->
+  <g opacity="0.92">
+    <use href="#heroMoonPetal" style="fill: var(--sakura);" transform="translate(262,36) rotate(28) scale(0.95)" />
+    <use href="#heroMoonPetal" style="fill: var(--sakura-3);" transform="translate(242,48) rotate(-42) scale(0.82)" />
+    <use href="#heroMoonPetal" style="fill: var(--sakura-2);" transform="translate(204,76) rotate(88) scale(0.92)" />
+    <use href="#heroMoonPetal" style="fill: var(--sakura-4);" transform="translate(202,102) rotate(160) scale(0.8)" />
+    <use href="#heroMoonPetal" style="fill: var(--sakura);" transform="translate(166,110) rotate(-18) scale(0.86)" />
+    <use href="#heroMoonPetal" style="fill: var(--sakura-2);" transform="translate(142,144) rotate(52) scale(0.74)" />
+    <use href="#heroMoonPetal" style="fill: var(--sakura-3);" transform="translate(120,152) rotate(132) scale(0.7)" />
+  </g>
+</svg>

@@ -26,14 +26,17 @@ export const SITE = {
   ] satisfies NavItem[],
 };
 
-export const HERO_PROFILE_CODE = {
-  filename: 'profile.ts',
+export const HERO_PROFILE_SOURCE = `export const developer = {
   role: 'Software Engineer',
-  focus: ['Linux Desktop', 'CLI Tooling', 'AI Workflow'],
+  focus: [
+    'Linux Desktop',
+    'CLI Tooling',
+    'AI Workflow',
+  ],
   stack: ['Python', 'TypeScript', 'QML', 'Bash'],
   os: 'Arch Linux · niri + Quickshell',
-  note: '// 视觉延续「墨染樱」，内容专注工程本身',
 } as const;
+// LumiACGN · 系统工具 / Linux 桌面 / 工程实践`;
 
 export const TECH_STACK = [
   {

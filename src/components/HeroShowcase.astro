@@ -1,8 +1,11 @@
 ---
+import { Code } from 'astro:components';
 import { Picture } from 'astro:assets';
 import { HERO_ART, ILLUSTRATIONS } from '../data/illustrations';
-import { HERO_PROFILE_CODE, SITE } from '../data/site';
+import { HERO_PROFILE_SOURCE, SITE } from '../data/site';
+import { sumiZakuraTheme } from '../lib/shiki.mjs';
 import HeroAtmosphere from './HeroAtmosphere.astro';
+import HeroMoon from './HeroMoon.astro';
 import PetalSvg from './PetalSvg.astro';
 
 const darkArt = ILLUSTRATIONS[HERO_ART.dark];
@@ -18,6 +21,8 @@ const lightArt = ILLUSTRATIONS[HERO_ART.light];
     </aside>
 
     <div class="hero-copy">
+      <HeroMoon />
+
       <div class="hero-prompt">
         <span class="prompt-user">lumi@arch</span>
         <span class="prompt-sigil">~ $</span>
@@ -30,58 +35,22 @@ const lightArt = ILLUSTRATIONS[HERO_ART.light];
         <span class="hero-title-sakura">{SITE.shortTitle}</span>
       </h1>
 
-      <div class="hero-underline-wrap" aria-hidden="true">
-        <svg class="wave" viewBox="0 0 380 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path
-            d="M2,8 C 90,2 190,13 280,7 C 325,4 356,9 376,6"
-            stroke="currentColor"
-            stroke-width="2.6"
-            stroke-linecap="round"
-            opacity="0.88"
-          />
-        </svg>
-        <PetalSvg size={15} rotate={68} opacity={0.95} />
-      </div>
-
-      <p class="hero-subtitle">{SITE.subtitle}</p>
-
-      <div class="hero-code-card" aria-label="开发者档案代码片段">
+      <div class="hero-code-card">
         <div class="hero-code-head">
-          <span class="hero-code-dots" aria-hidden="true">
-            <i style="background:var(--stamp);"></i>
-            <i style="background:var(--sakura);"></i>
-            <i style="background:var(--mauve);"></i>
-          </span>
-          <span>{HERO_PROFILE_CODE.filename} · readonly</span>
+          <span class="hero-code-tab">profile.ts</span>
+          <span>readonly</span>
         </div>
-        <pre class="hero-code-body"><code><span class="tk-kw">export const</span> <span class="tk-key">developer</span> <span class="tk-punc">= &#123;</span>
-  <span class="tk-key">role</span><span class="tk-punc">:</span> <span class="tk-str">'{HERO_PROFILE_CODE.role}'</span><span class="tk-punc">,</span>
-  <span class="tk-key">focus</span><span class="tk-punc">: [</span>{HERO_PROFILE_CODE.focus.map((item, i) => (<><span class="tk-str">'{item}'</span>{i < HERO_PROFILE_CODE.focus.length - 1 && <span class="tk-punc">, </span>}</>))}<span class="tk-punc">],</span>
-  <span class="tk-key">stack</span><span class="tk-punc">: [</span>{HERO_PROFILE_CODE.stack.map((item, i) => (<><span class="tk-str">'{item}'</span>{i < HERO_PROFILE_CODE.stack.length - 1 && <span class="tk-punc">, </span>}</>))}<span class="tk-punc">],</span>
-  <span class="tk-key">os</span><span class="tk-punc">:</span> <span class="tk-str">'{HERO_PROFILE_CODE.os}'</span><span class="tk-punc">,</span>
-<span class="tk-punc">&#125;;</span>
-<span class="tk-com">{HERO_PROFILE_CODE.note}</span></code></pre>
+        <div class="hero-code-body">
+          <Code code={HERO_PROFILE_SOURCE} lang="ts" theme={sumiZakuraTheme} />
+        </div>
       </div>
 
       <div class="hero-actions">
         <a href="/posts/" class="btn btn-primary">
-          <span>技术博客</span>
+          <span>读技术博客</span>
           <span aria-hidden="true">→</span>
         </a>
-        <a href="/projects/" class="btn btn-ghost">
-          <span>开源项目</span>
-        </a>
-        <a href="/notes/" class="btn btn-ghost">
-          <span>TIL 笔记</span>
-        </a>
-      </div>
-
-      <div class="hero-shortcuts">
-        <span class="hero-shortcut-item"><kbd>⌘K</kbd> 全局搜索</span>
-        <span class="hero-shortcut-item"><kbd>T</kbd> 切换昼夜主题</span>
-        <a href="/rss.xml" class="hero-shortcut-item" style="color:var(--text-secondary);">
-          <kbd>RSS</kbd> 订阅更新
-        </a>
+        <a href="/projects/" class="text-link">看开源项目</a>
       </div>
     </div>
 
