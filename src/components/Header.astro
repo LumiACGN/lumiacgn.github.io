@@ -39,15 +39,15 @@ function isActive(match?: string) {
         type="button"
         id="cmdk-open-btn"
         class="cmdk-trigger"
-        aria-label="打开命令搜索面板 (Command+K)"
-        title="搜索与快捷操作 (⌘K)"
+        aria-label="打开命令搜索面板"
+        title="搜索与快捷操作"
       >
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8" />
           <path d="m21 21-4.3-4.3" />
         </svg>
         <span class="cmdk-label">搜索</span>
-        <kbd>⌘K</kbd>
+        <kbd><span data-kbd-mod>Ctrl</span> K</kbd>
       </button>
 
       <button
@@ -110,8 +110,8 @@ function isActive(match?: string) {
     </div>
   </div>
 
-  <div id="mobile-drawer" class="mobile-drawer" aria-label="移动端导航">
-    <nav class="mobile-drawer-links">
+  <div id="mobile-drawer" class="mobile-drawer">
+    <nav class="mobile-drawer-links" aria-label="移动端导航">
       {SITE.nav.map((item) => (
         <a
           href={item.href}
@@ -119,50 +119,21 @@ function isActive(match?: string) {
           aria-current={isActive(item.match) ? 'page' : undefined}
         >
           <span>{item.label}</span>
-          <span class="mono" style="font-size:var(--fs-2xs);color:var(--text-muted);">{item.href}</span>
+          <span class="mono mobile-drawer-path">{item.href}</span>
         </a>
       ))}
       <a href="/rss.xml">
         <span>RSS 订阅</span>
-        <span class="mono" style="font-size:var(--fs-2xs);color:var(--text-muted);">/rss.xml</span>
+        <span class="mono mobile-drawer-path">/rss.xml</span>
       </a>
       <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
         <span>GitHub</span>
-        <span class="mono" style="font-size:var(--fs-2xs);color:var(--text-muted);">LumiACGN ↗</span>
+        <span class="mono mobile-drawer-path">LumiACGN ↗</span>
       </a>
     </nav>
   </div>
 </header>
 
-<script is:inline>
-  (() => {
-    const themeBtn = document.getElementById('theme-toggle-btn');
-    const toggleTheme = () => {
-      const root = document.documentElement;
-      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-      root.dataset.theme = next;
-      try {
-        localStorage.setItem('lumi-theme', next);
-      } catch {}
-    };
-    window.__toggleLumiTheme = toggleTheme;
-    themeBtn?.addEventListener('click', toggleTheme);
-
-    document.addEventListener('keydown', (e) => {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-      const tag = (e.target && e.target.tagName || '').toLowerCase();
-      if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target?.isContentEditable) return;
-      if (e.key.toLowerCase() === 't') {
-        const cmdkOpen = document.getElementById('cmdk-backdrop')?.classList.contains('is-open');
-        if (!cmdkOpen) toggleTheme();
-      }
-    });
-
-    const menuBtn = document.getElementById('mobile-menu-btn');
-    const drawer = document.getElementById('mobile-drawer');
-    menuBtn?.addEventListener('click', () => {
-      const isOpen = drawer?.classList.toggle('is-open') ?? false;
-      menuBtn.setAttribute('aria-expanded', String(isOpen));
-    });
-  })();
+<script>
+  import '../scripts/header';
 </script>

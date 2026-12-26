@@ -69,29 +69,6 @@ function repoKey(repoUrl?: string): string {
   </section>
 </BaseLayout>
 
-<script is:inline>
-  (() => {
-    const buttons = document.querySelectorAll('[data-proj-filter]');
-    const cards = Array.from(document.querySelectorAll('[data-proj-card]'));
-    const countEl = document.getElementById('proj-count');
-    const emptyEl = document.getElementById('proj-empty');
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cat = btn.getAttribute('data-proj-filter') || '全部';
-        buttons.forEach((b) => {
-          const on = b === btn;
-          b.classList.toggle('is-active', on);
-          b.setAttribute('aria-pressed', String(on));
-        });
-        let shown = 0;
-        cards.forEach((card) => {
-          const match = cat === '全部' || card.getAttribute('data-category') === cat;
-          card.hidden = !match;
-          if (match) shown += 1;
-        });
-        if (countEl) countEl.textContent = `显示 ${shown} / ${cards.length} 项`;
-        if (emptyEl) emptyEl.hidden = shown > 0;
-      });
-    });
-  })();
+<script>
+  import '../scripts/filters';
 </script>

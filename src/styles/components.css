@@ -1345,31 +1345,74 @@
   margin-top: 0.45rem;
 }
 
-/* === 10. ⌘K 命令面板 === */
-.cmdk-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 160;
-  display: none;
-  align-items: flex-start;
-  justify-content: center;
-  padding: clamp(3rem, 10vh, 6rem) 1rem 2rem;
+/* === 10. 原生 dialog 命令面板 & Toast === */
+dialog.cmdk-dialog {
+  width: min(calc(100% - 2rem), 600px);
+  max-width: none;
+  margin: clamp(3rem, 10vh, 6rem) auto auto;
+  padding: 0;
+  color: inherit;
+  background: var(--bg-surface-flat);
+  border: 1.5px solid var(--border-control);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+}
+
+dialog.cmdk-dialog::backdrop {
   background: var(--bg-overlay);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 
-.cmdk-backdrop.is-open {
-  display: flex;
+.cmdk-esc {
+  font-size: var(--fs-2xs);
 }
 
-.cmdk-dialog {
-  width: min(100%, 600px);
-  background: var(--bg-surface-flat);
-  border: 1.5px solid var(--border-outer);
-  border-radius: var(--radius-lg);
+.cmdk-brand {
+  color: var(--sakura-ink);
+}
+
+.cmdk-empty {
+  padding: 1.6rem 1rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.cmdk-item mark {
+  background: var(--sakura-soft);
+  color: var(--sakura-ink);
+  border-radius: 3px;
+  padding-inline: 1px;
+}
+
+.cmdk-item {
+  cursor: pointer;
+}
+
+.lumi-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.6rem;
+  z-index: 220;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
   box-shadow: var(--shadow-panel);
-  overflow: hidden;
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease-ink), transform 0.2s var(--ease-ink);
+}
+
+.lumi-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 .cmdk-input-wrap {

@@ -50,25 +50,26 @@ const ogImageURL = new URL(image, SITE.url);
     <meta property="og:url" content={canonicalURL.toString()} />
     <meta property="og:image" content={ogImageURL.toString()} />
 
+    <meta name="color-scheme" content="dark light" />
+    <meta id="meta-theme-color" name="theme-color" content="#15141f" />
     <!-- 首屏防闪烁主题解析：?theme= > localStorage > system light > default dark「墨夜樱」 -->
     <script is:inline>
       (() => {
+        const apply = (theme) => {
+          document.documentElement.dataset.theme = theme;
+          const m = document.getElementById('meta-theme-color');
+          if (m) m.setAttribute('content', theme === 'light' ? '#faf0f6' : '#15141f');
+        };
         try {
           const params = new URLSearchParams(window.location.search);
           const qTheme = params.get('theme');
-          if (qTheme === 'dark' || qTheme === 'light') {
-            document.documentElement.dataset.theme = qTheme;
-            return;
-          }
+          if (qTheme === 'dark' || qTheme === 'light') return apply(qTheme);
           const saved = localStorage.getItem('lumi-theme');
-          if (saved === 'dark' || saved === 'light') {
-            document.documentElement.dataset.theme = saved;
-            return;
-          }
+          if (saved === 'dark' || saved === 'light') return apply(saved);
           const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-          document.documentElement.dataset.theme = prefersLight ? 'light' : 'dark';
+          apply(prefersLight ? 'light' : 'dark');
         } catch {
-          document.documentElement.dataset.theme = 'dark';
+          apply('dark');
         }
       })();
     </script>
@@ -85,6 +86,12 @@ const ogImageURL = new URL(image, SITE.url);
       <Footer />
     </div>
 
+    <div id="lumi-toast" class="lumi-toast" role="status" aria-live="polite"></div>
     <CommandPalette />
+
+    <script>
+      import '../scripts/theme';
+      import '../scripts/copy';
+    </script>
   </body>
 </html>

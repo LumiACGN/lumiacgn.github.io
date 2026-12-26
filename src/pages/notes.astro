@@ -66,44 +66,6 @@ const categories = ['全部', ...Array.from(new Set(notes.map((n) => n.data.cate
   </section>
 </BaseLayout>
 
-<script is:inline>
-  (() => {
-    const cards = Array.from(document.querySelectorAll('[data-note-card]'));
-    const catBtns = document.querySelectorAll('[data-note-cat]');
-    const searchInput = document.getElementById('note-search');
-    const countEl = document.getElementById('notes-count');
-    const emptyEl = document.getElementById('notes-empty');
-
-    let activeCat = '全部';
-
-    function applyFilter() {
-      const q = (searchInput?.value || '').trim().toLowerCase();
-      let shown = 0;
-
-      cards.forEach((card) => {
-        const matchCat = activeCat === '全部' || card.getAttribute('data-category') === activeCat;
-        const matchQ = !q || (card.getAttribute('data-search') || '').includes(q);
-        const visible = matchCat && matchQ;
-        card.hidden = !visible;
-        if (visible) shown += 1;
-      });
-
-      if (countEl) countEl.textContent = `显示 ${shown} / ${cards.length} 条`;
-      if (emptyEl) emptyEl.hidden = shown > 0;
-    }
-
-    catBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeCat = btn.getAttribute('data-note-cat') || '全部';
-        catBtns.forEach((b) => {
-          const on = b === btn;
-          b.classList.toggle('is-active', on);
-          b.setAttribute('aria-pressed', String(on));
-        });
-        applyFilter();
-      });
-    });
-
-    searchInput?.addEventListener('input', applyFilter);
-  })();
+<script>
+  import '../scripts/filters';
 </script>
