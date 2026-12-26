@@ -1,18 +1,21 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { satteri, satteriHeadingIdsPlugin } from '@astrojs/markdown-satteri';
+import { hastHeadingAnchors } from './src/lib/hast-heading-anchors.ts';
+import { markdownTransformers, sumiZakuraTheme } from './src/lib/shiki.mjs';
 
 export default defineConfig({
   site: 'https://lumiacgn.github.io',
   output: 'static',
   integrations: [sitemap()],
   markdown: {
+    processor: satteri({
+      hastPlugins: [satteriHeadingIdsPlugin(), hastHeadingAnchors],
+    }),
     shikiConfig: {
-      themes: {
-        light: 'catppuccin-latte',
-        dark: 'catppuccin-mocha',
-      },
-      defaultColor: false,
+      theme: sumiZakuraTheme,
       wrap: false,
+      transformers: markdownTransformers,
     },
   },
 });

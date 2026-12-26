@@ -117,12 +117,27 @@
   scroll-margin-top: calc(var(--header-h) + 1.4rem);
 }
 
-.prose h2::before {
-  content: "# ";
-  color: var(--sakura);
+.heading-anchor {
   font-family: var(--font-mono);
-  font-size: 1.05rem;
-  opacity: 0.75;
+  font-size: 0.85em;
+  color: var(--text-muted);
+  margin-left: 0.4em;
+  border-bottom: 0 !important;
+  opacity: 0;
+  transition: opacity 0.16s ease, color 0.16s ease;
+}
+
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.heading-anchor:focus-visible {
+  opacity: 1;
+  color: var(--sakura-ink);
+}
+
+@media (hover: none) {
+  .heading-anchor {
+    opacity: 0.5;
+  }
 }
 
 .prose h3 {
@@ -281,7 +296,7 @@
   font-size: 0.86rem;
   line-height: 1.68;
   border-radius: var(--radius-md);
-  background-color: var(--bg-code) !important;
+  background-color: var(--bg-code);
   border: 1px solid var(--border-outer);
 }
 
@@ -290,22 +305,45 @@
   border-radius: 0;
 }
 
-[data-theme="dark"] .astro-code,
-[data-theme="dark"] .astro-code span {
-  color: var(--shiki-dark);
-  background-color: transparent !important;
-  font-style: var(--shiki-dark-font-style);
-  font-weight: var(--shiki-dark-font-weight);
-  text-decoration: var(--shiki-dark-text-decoration);
+.astro-code .line {
+  position: relative;
 }
 
-[data-theme="light"] .astro-code,
-[data-theme="light"] .astro-code span {
-  color: var(--shiki-light);
-  background-color: transparent !important;
-  font-style: var(--shiki-light-font-style);
-  font-weight: var(--shiki-light-font-weight);
-  text-decoration: var(--shiki-light-text-decoration);
+.astro-code .line.highlighted,
+.astro-code .line.diff {
+  display: inline-block;
+  width: calc(100% + 2.3rem);
+  margin-inline: -1.15rem;
+  padding-inline: 1.15rem;
+}
+
+.astro-code .line.highlighted {
+  background: var(--sakura-soft);
+  box-shadow: inset 2px 0 0 var(--sakura);
+}
+
+.astro-code .line.diff.add {
+  background: var(--mauve-soft);
+  box-shadow: inset 2px 0 0 var(--mauve);
+}
+
+.astro-code .line.diff.add::before {
+  content: '+';
+  position: absolute;
+  left: 0.4rem;
+  color: var(--mauve);
+}
+
+.astro-code .line.diff.remove {
+  opacity: 0.55;
+  box-shadow: inset 2px 0 0 var(--text-muted);
+}
+
+.astro-code .line.diff.remove::before {
+  content: '−';
+  position: absolute;
+  left: 0.4rem;
+  color: var(--text-muted);
 }
 
 /* 上一篇 / 下一篇 */

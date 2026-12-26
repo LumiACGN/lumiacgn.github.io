@@ -26,6 +26,7 @@ body {
   position: relative;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-synthesis-weight: none;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 

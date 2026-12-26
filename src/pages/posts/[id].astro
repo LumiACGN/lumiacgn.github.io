@@ -127,38 +127,19 @@ function fmtDate(d: Date) {
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    // 2. 代码块增强：语言标题栏 + 一键复制
-    document.querySelectorAll('#article-prose pre.astro-code').forEach((pre) => {
-      if (pre.parentElement?.classList.contains('code-block-wrapper')) return;
-      const lang = pre.getAttribute('data-language') || 'text';
-      const wrapper = document.createElement('div');
-      wrapper.className = 'code-block-wrapper';
-
-      const header = document.createElement('div');
-      header.className = 'code-block-header';
-
-      const langEl = document.createElement('span');
-      langEl.className = 'code-block-lang';
-      langEl.textContent = lang;
-
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'code-copy-btn';
-      btn.textContent = '复制';
+    // 2. 代码块一键复制（标题栏已于构建时生成）
+    document.querySelectorAll('#article-prose .code-copy-btn[data-copy]').forEach((btn) => {
       btn.addEventListener('click', async () => {
-        const text = pre.textContent || '';
+        const pre = btn.closest('.code-block-wrapper')?.querySelector('pre');
+        if (!pre) return;
         try {
-          await navigator.clipboard.writeText(text);
+          await navigator.clipboard.writeText(pre.textContent || '');
           btn.textContent = '已复制 ✓';
         } catch {
           btn.textContent = '复制失败';
         }
         setTimeout(() => (btn.textContent = '复制'), 1800);
       });
-
-      header.append(langEl, btn);
-      pre.parentNode?.insertBefore(wrapper, pre);
-      wrapper.append(header, pre);
     });
 
     // 3. 卷目高亮（IntersectionObserver）

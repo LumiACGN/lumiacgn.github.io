@@ -10,8 +10,22 @@
     "check": "astro check"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "^0.5.1",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
-    "astro": "^7.5.3"
+    "@fontsource/jetbrains-mono": "^6.0.0",
+    "@shikijs/transformers": "^4.8.2",
+    "astro": "^7.5.3",
+    "lxgw-wenkai-screen-webfont": "^1.7.0",
+    "markdown-it": "^15.2.1",
+    "sanitize-html": "^2.19.0",
+    "satteri": "^0.11.7",
+    "shiki": "^4.8.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/markdown-it": "^14.2.0",
+    "@types/sanitize-html": "^2.16.2",
+    "typescript": "^6.0.3"
   }
 }

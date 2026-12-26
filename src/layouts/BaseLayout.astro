@@ -1,4 +1,7 @@
 ---
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import 'lxgw-wenkai-screen-webfont/lxgwwenkaiscreen.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/layout.css';
@@ -46,18 +49,6 @@ const ogImageURL = new URL(image, SITE.url);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL.toString()} />
     <meta property="og:image" content={ogImageURL.toString()} />
-
-    <!-- 字体加载：霞鹜文楷 Screen + JetBrains Mono + Shippori Mincho -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/style.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Shippori+Mincho:wght@500;700&display=swap"
-    />
 
     <!-- 首屏防闪烁主题解析：?theme= > localStorage > system light > default dark「墨夜樱」 -->
     <script is:inline>

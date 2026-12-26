@@ -35,6 +35,7 @@
 
   /* 唯一色系纪律：主色樱粉 / 辅色 mauve / 强调深樱与朱印 */
   --sakura: #f5c2e7;
+  --sakura-ink: #f5c2e7;
   --sakura-2: #f8b8d0;
   --sakura-3: #fbd3e6;
   --sakura-4: #eeb5d6;
@@ -43,6 +44,7 @@
   --mauve: #cba6f7;
   --mauve-soft: rgba(203, 166, 247, 0.13);
   --stamp: #e0799c;
+  --stamp-ink: #e0799c;
   --roller: #45435e;
   --roller-knob: #cba6f7;
   --roller-knob-in: #1e1d29;
@@ -97,14 +99,16 @@
 
   /* 主色深樱 / 辅色柔紫 mauve / 朱印 */
   --sakura: #c9629a;
+  --sakura-ink: #9e3f78;
   --sakura-2: #d479ab;
   --sakura-3: #e98ab8;
   --sakura-4: #b8548a;
   --sakura-soft: rgba(201, 98, 154, 0.10);
   --sakura-glow: rgba(242, 167, 203, 0.18);
-  --mauve: #8f63c7;
-  --mauve-soft: rgba(143, 99, 199, 0.10);
+  --mauve: #7046ad;
+  --mauve-soft: rgba(112, 70, 173, 0.10);
   --stamp: #d4577f;
+  --stamp-ink: #b03a65;
   --roller: #ecd2e2;
   --roller-knob: #d479ab;
   --roller-knob-in: #fffcfd;
@@ -124,9 +128,22 @@
 }
 
 :root {
-  --font-display: "LXGW WenKai Screen", "Shippori Mincho", "PingFang SC", "Noto Serif SC", serif;
+  --font-display: "LXGW WenKai Screen", "Noto Serif SC", "Songti SC", serif;
   --font-body: "LXGW WenKai Screen", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Shiki 单色系主题变量（明暗自动跟随语义色） */
+  --shiki-foreground: var(--text-body);
+  --shiki-background: var(--bg-code);
+  --shiki-token-constant: var(--stamp-ink);
+  --shiki-token-string: var(--sakura-ink);
+  --shiki-token-string-expression: var(--sakura-ink);
+  --shiki-token-comment: var(--text-muted);
+  --shiki-token-keyword: var(--mauve);
+  --shiki-token-parameter: var(--text-body);
+  --shiki-token-function: var(--text-primary);
+  --shiki-token-punctuation: var(--text-secondary);
+  --shiki-token-link: var(--sakura-ink);
 
   --radius-sm: 6px;
   --radius-md: 12px;

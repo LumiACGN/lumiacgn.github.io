@@ -26,10 +26,10 @@ readingMinutes: 3
 
 ## 本地预览与构建
 
-```bash
+```bash title="astro.config.mjs"
 npm install
 npm run dev      # 本地热更新开发服务器
-npm run build    # 构建纯静态产物至 dist/
+npm run build    # 构建纯静态产物至 dist/ // [!code ++]
 npm run preview  # 预览 dist/ 构建结果
 ```
 
