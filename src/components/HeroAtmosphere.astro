@@ -13,16 +13,16 @@
 
     <!-- 墨痕（远→近） -->
     <path
+      class="svg-ink-far"
       d="M-40,210 C 260,178 520,248 810,204 C 1070,164 1250,224 1480,192 L1480,226 C 1250,256 1070,198 810,238 C 520,280 260,212 -40,246 Z"
-      style="fill: var(--ink-wash-far); opacity: 0.52;"
     />
     <path
+      class="svg-ink-near"
       d="M-40,398 C 210,362 500,434 790,384 C 1020,342 1220,420 1480,382 L1480,430 C 1220,468 1020,390 790,430 C 500,480 210,410 -40,446 Z"
-      style="fill: var(--ink-wash-near); opacity: 0.48;"
     />
-    <ellipse cx="190" cy="462" rx="30" ry="3.2" style="fill: var(--ink-fleck); opacity: 0.48;" />
-    <ellipse cx="1290" cy="340" rx="40" ry="3.6" style="fill: var(--ink-fleck); opacity: 0.42;" />
-    <ellipse cx="520" cy="126" rx="22" ry="2.6" style="fill: var(--ink-fleck); opacity: 0.36;" />
+    <ellipse class="svg-ink-fleck" cx="190" cy="462" rx="30" ry="3.2" opacity="0.48" />
+    <ellipse class="svg-ink-fleck" cx="1290" cy="340" rx="40" ry="3.6" opacity="0.42" />
+    <ellipse class="svg-ink-fleck" cx="520" cy="126" rx="22" ry="2.6" opacity="0.36" />
 
     <!-- 飘落花瓣 6 枚（全站三处动画之一，静态 transform 置于动画中点且避开主标题与竖排落款） -->
     <g class="petal-fall-layer">
@@ -30,49 +30,49 @@
         <animateTransform attributeName="transform" type="translate" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" values="860,-40; 820,210; 775,620" dur="15s" begin="-3s" repeatCount="indefinite" />
         <g transform="rotate(0)">
           <animateTransform attributeName="transform" type="rotate" values="0;34;-12" dur="7.5s" begin="-3s" repeatCount="indefinite" />
-          <use href="#heroPetal" style="fill: var(--sakura);" transform="scale(.74)" opacity="0.72" />
+          <use href="#heroPetal" class="svg-sakura" transform="scale(.74)" opacity="0.72" />
         </g>
       </g>
       <g transform="translate(940,240)">
         <animateTransform attributeName="transform" type="translate" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" values="985,-40; 940,240; 890,620" dur="18s" begin="-10s" repeatCount="indefinite" />
         <g transform="rotate(0)">
           <animateTransform attributeName="transform" type="rotate" values="0;-28;18" dur="8.5s" begin="-10s" repeatCount="indefinite" />
-          <use href="#heroPetal" style="fill: var(--sakura-3);" transform="scale(.64)" opacity="0.65" />
+          <use href="#heroPetal" class="svg-sakura-3" transform="scale(.64)" opacity="0.65" />
         </g>
       </g>
       <g transform="translate(765,130)">
         <animateTransform attributeName="transform" type="translate" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" values="800,-40; 765,130; 725,620" dur="13.5s" begin="-5s" repeatCount="indefinite" />
         <g transform="rotate(0)">
           <animateTransform attributeName="transform" type="rotate" values="0;24;-16" dur="6.8s" begin="-5s" repeatCount="indefinite" />
-          <use href="#heroPetal" style="fill: var(--sakura-2);" transform="scale(.56)" opacity="0.58" />
+          <use href="#heroPetal" class="svg-sakura-2" transform="scale(.56)" opacity="0.58" />
         </g>
       </g>
       <g transform="translate(1060,275)">
         <animateTransform attributeName="transform" type="translate" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" values="1098,-40; 1060,275; 1018,620" dur="16s" begin="-12s" repeatCount="indefinite" />
         <g transform="rotate(0)">
           <animateTransform attributeName="transform" type="rotate" values="0;-22;14" dur="7.6s" begin="-12s" repeatCount="indefinite" />
-          <use href="#heroPetal" style="fill: var(--sakura-4);" transform="scale(.6)" opacity="0.68" />
+          <use href="#heroPetal" class="svg-sakura-4" transform="scale(.6)" opacity="0.68" />
         </g>
       </g>
       <g transform="translate(1285,310)">
         <animateTransform attributeName="transform" type="translate" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" values="1325,-40; 1285,310; 1245,620" dur="19s" begin="-1s" repeatCount="indefinite" />
         <g transform="rotate(0)">
           <animateTransform attributeName="transform" type="rotate" values="0;38;-14" dur="9.2s" begin="-1s" repeatCount="indefinite" />
-          <use href="#heroPetal" style="fill: var(--sakura-3);" transform="scale(.56)" opacity="0.56" />
+          <use href="#heroPetal" class="svg-sakura-3" transform="scale(.56)" opacity="0.56" />
         </g>
       </g>
       <g transform="translate(1195,210)">
         <animateTransform attributeName="transform" type="translate" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" values="1232,-40; 1195,210; 1158,620" dur="14s" begin="-7s" repeatCount="indefinite" />
         <g transform="rotate(0)">
           <animateTransform attributeName="transform" type="rotate" values="0;-36;10" dur="6.2s" begin="-7s" repeatCount="indefinite" />
-          <use href="#heroPetal" style="fill: var(--sakura);" transform="scale(.68)" opacity="0.72" />
+          <use href="#heroPetal" class="svg-sakura" transform="scale(.68)" opacity="0.72" />
         </g>
       </g>
     </g>
 
     <!-- 静置点缀花瓣 -->
-    <use href="#heroPetal" style="fill: var(--sakura);" opacity="0.52" transform="translate(835,442) rotate(-10) scale(.66)" />
-    <use href="#heroPetal" style="fill: var(--sakura-4);" opacity="0.52" transform="translate(1335,482) rotate(118) scale(.56)" />
-    <use href="#heroPetal" style="fill: var(--sakura-3);" opacity="0.44" transform="translate(790,340) rotate(30) scale(.48)" />
+    <use href="#heroPetal" class="svg-sakura" opacity="0.52" transform="translate(835,442) rotate(-10) scale(.66)" />
+    <use href="#heroPetal" class="svg-sakura-4" opacity="0.52" transform="translate(1335,482) rotate(118) scale(.56)" />
+    <use href="#heroPetal" class="svg-sakura-3" opacity="0.44" transform="translate(790,340) rotate(30) scale(.48)" />
   </svg>
 </div>

@@ -20,18 +20,22 @@ const portraitArt = ILLUSTRATIONS.portrait;
       <p class="page-banner-kicker">~/about · DEVELOPER PROFILE</p>
       <h1>关于与工作台</h1>
       <p class="page-banner-desc">
-        视觉氛围延续 <a href={SITE.profileRepoUrl} target="_blank" rel="noopener noreferrer" style="color:var(--sakura-ink);border-bottom:1px dotted var(--sakura);">LumiACGN/LumiACGN</a> 的「墨染樱」风格，内容则聚焦软件工程、Linux 桌面折腾与日常工具沉淀。
+        视觉氛围延续{' '}
+        <a href={SITE.profileRepoUrl} target="_blank" rel="noopener noreferrer" class="about-inline-link">
+          LumiACGN/LumiACGN
+        </a>{' '}
+        的「墨染樱」风格，内容则聚焦软件工程、Linux 桌面折腾与日常工具沉淀。
       </p>
     </div>
   </section>
 
-  <!-- 顶部开发者简介卡片（保留二次元深夜写代码氛围图作为视觉陪衬） -->
-  <section class="section-tight" style="padding-top:0;">
+  <!-- 顶部开发者简介卡片 -->
+  <section class="section-tight about-intro-section">
     <div class="container">
-      <div class="ink-panel" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr));gap:2rem;align-items:center;">
-        <div style="display:flex;flex-direction:column;gap:0.7rem;max-width:360px;width:100%;margin-inline:auto;">
+      <div class="ink-panel about-intro-panel">
+        <div class="about-art-col">
           <div class="art-frame">
-            <div class="art-frame-media" style="aspect-ratio:4/5;">
+            <div class="art-frame-media about-art-media">
               <Picture
                 src={portraitArt.src}
                 alt={portraitArt.alt}
@@ -43,7 +47,7 @@ const portraitArt = ILLUSTRATIONS.portrait;
               />
             </div>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.65rem;flex-wrap:wrap;">
+          <div class="about-caption-row">
             <span class="portrait-caption">
               {portraitArt.caption}
               {portraitArt.credit.artist && (
@@ -62,22 +66,19 @@ const portraitArt = ILLUSTRATIONS.portrait;
           </div>
         </div>
 
-        <div style="display:flex;flex-direction:column;gap:1rem;">
-          <span class="chip chip-sakura" style="align-self:flex-start;">Software Engineer · LumiACGN</span>
-          <h2 style="font-family:var(--font-display);font-size:clamp(1.45rem, 2.5vw, 1.95rem);color:var(--text-primary);">
-            你好，我是路弥。
-          </h2>
-          <p style="color:var(--text-secondary);font-size:var(--fs-base);line-height:1.82;">
+        <div class="about-bio-col">
+          <span class="chip chip-sakura about-bio-chip">Software Engineer · LumiACGN</span>
+          <h2 class="about-bio-title">你好，我是路弥。</h2>
+          <p class="about-bio-text">
             一名喜欢把命令行、Wayland 桌面与个人工具都打磨得顺手且好看的程序员。这个独立站用于长期沉淀技术博客、开源项目文档、碎片 TIL 笔记和开发环境配置（当前文字为占位示例，可随时在 <code>src/data/site.ts</code> 和本文件中替换为真实经历）。
           </p>
-          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:0.25rem;">
+          <div class="about-bio-links">
             {CONTACT_LINKS.map((link) => (
               <a
                 href={link.href}
                 target={link.external ? '_blank' : undefined}
                 rel={link.external ? 'noopener noreferrer' : undefined}
-                class:list={['btn', link.label === 'GitHub' ? 'btn-primary' : 'btn-ghost']}
-                style="padding:0.46rem 0.95rem;font-size:var(--fs-sm);"
+                class:list={['btn', 'about-link-btn', link.label === 'GitHub' ? 'btn-primary' : 'btn-ghost']}
               >
                 <span>{link.label}</span>
                 {link.external && <span aria-hidden="true">↗</span>}
@@ -101,11 +102,9 @@ const portraitArt = ILLUSTRATIONS.portrait;
 
       <div class="grid-2">
         {TECH_STACK.map((group) => (
-          <div class="ink-panel">
+          <div class="card">
             <p class="stack-domain">{group.domain}</p>
-            <h3 style="font-family:var(--font-display);font-size:var(--fs-md);color:var(--text-primary);margin-bottom:0.85rem;">
-              {group.label}
-            </h3>
+            <h3 class="about-stack-title">{group.label}</h3>
             <div class="stack-items">
               {group.items.map((item) => (
                 <span class="chip">{item}</span>
@@ -132,20 +131,20 @@ const portraitArt = ILLUSTRATIONS.portrait;
         </div>
       </div>
 
-      <div class="ink-panel">
+      <div class="card">
         <div class="timeline-list">
           {EXPERIENCE_TIMELINE.map((item) => (
             <div class="timeline-item">
-              <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+              <div class="timeline-head">
                 <span class="timeline-period">{item.period}</span>
                 {item.placeholder && <span class="chip chip-mauve">占位</span>}
               </div>
               <h3 class="timeline-title">{item.title}</h3>
               <p class="timeline-org">{item.org}</p>
               <p class="timeline-summary">{item.summary}</p>
-              <div class="project-tags" style="margin-top:0.55rem;">
+              <div class="project-tags timeline-tags">
                 {item.tags.map((tag) => (
-                  <span class="chip" style="padding:0.12rem 0.48rem;">{tag}</span>
+                  <span class="chip chip-compact">{tag}</span>
                 ))}
               </div>
             </div>
@@ -160,12 +159,10 @@ const portraitArt = ILLUSTRATIONS.portrait;
   </div>
 
   <!-- 03 · 工作台与站点致谢 -->
-  <section class="section-tight" style="padding-bottom:4.5rem;">
+  <section class="section-tight section-page-end">
     <div class="container grid-2">
-      <div class="ink-panel">
-        <h3 style="font-family:var(--font-display);font-size:var(--fs-md);color:var(--text-primary);margin-bottom:0.4rem;">
-          开发环境 / Uses
-        </h3>
+      <div class="card">
+        <h3 class="about-card-heading is-tight">开发环境 / Uses</h3>
         <div class="spec-rows">
           {WORKSTATION_SPEC.map((row) => (
             <div class="spec-row">
@@ -176,17 +173,16 @@ const portraitArt = ILLUSTRATIONS.portrait;
         </div>
       </div>
 
-      <div class="ink-panel" style="display:flex;flex-direction:column;gap:0.9rem;">
-        <h3 style="font-family:var(--font-display);font-size:var(--fs-md);color:var(--text-primary);">
-          站点架构与致谢
-        </h3>
-        <p style="font-size:var(--fs-sm);color:var(--text-secondary);line-height:1.78;">
+      <div class="card about-credits-card">
+        <h3 class="about-card-heading">站点架构与致谢</h3>
+        <p class="about-credits-desc">
           视觉层严格延续 <code>LumiACGN/LumiACGN</code> 的「墨夜樱 / 素笺樱」单色系规范（樱粉 / mauve / 深樱），零 TailwindCSS，全部样式采用原生模块化 CSS 构建。
         </p>
-        <ul style="display:grid;gap:0.42rem;font-size:var(--fs-sm);color:var(--text-secondary);">
-          <li>· <strong>LXGW WenKai Screen</strong> — SIL Open Font License 1.1</li>
-          <li>· <strong>JetBrains Mono &amp; Shippori Mincho</strong> — SIL OFL 1.1</li>
-          <li>· <strong>Astro 7 &amp; Catppuccin Shiki Themes</strong> — MIT</li>
+        <ul class="about-credits-list">
+          <li>· <strong>LXGW WenKai Screen</strong> — 自托管，SIL OFL 1.1</li>
+          <li>· <strong>JetBrains Mono</strong> — 自托管（@fontsource），SIL OFL 1.1</li>
+          <li>· <strong>Astro 7 &amp; 单色系 Shiki</strong> — MIT</li>
+          <li>· <strong>插画版权</strong> — 站内插画为第三方作品，版权归原画师所有（署名补充中，见 <code>NOTICE</code>）</li>
           <li>· <strong>快捷键</strong> — <code><span data-kbd-mod>Ctrl</span> K</code> 全局检索 · <code>/</code> 快速搜索 · <code>T</code> 切换主题</li>
         </ul>
       </div>

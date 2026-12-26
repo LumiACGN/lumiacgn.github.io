@@ -153,7 +153,6 @@
 .toc-link:hover,
 .toc-link.is-active {
   color: var(--sakura-ink);
-  transform: translateX(2px);
 }
 
 /* 正文 Markdown 排版 */
@@ -284,16 +283,20 @@
   color: var(--mauve);
 }
 
-/* 表格 */
+/* 表格（由 hast-table-wrap 包裹滚动容器，保留原生表格语义） */
+.prose .table-wrap {
+  width: 100%;
+  margin-block: 1.4em;
+  overflow-x: auto;
+  border: 1px solid var(--border-outer);
+  border-radius: var(--radius-sm);
+}
+
 .prose table {
   width: 100%;
   border-collapse: collapse;
   font-size: var(--fs-sm);
-  border: 1px solid var(--border-outer);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  display: block;
-  overflow-x: auto;
+  margin: 0;
 }
 
 .prose th,
@@ -301,7 +304,7 @@
   padding: 0.65rem 0.9rem;
   border-bottom: 1px solid var(--border-subtle);
   text-align: left;
-  white-space: nowrap;
+  vertical-align: top;
 }
 
 .prose th {
@@ -310,6 +313,15 @@
   font-family: var(--font-mono);
   font-weight: 500;
   font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+
+.prose td {
+  white-space: normal;
+}
+
+.prose td code {
+  white-space: nowrap;
 }
 
 .prose tr:last-child td {

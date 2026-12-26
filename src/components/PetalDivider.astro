@@ -8,7 +8,7 @@ const { label } = Astro.props;
 
 <div class="petal-divider" role="separator" aria-label={label ?? '分隔线'}>
   <span class="petal-divider-line" aria-hidden="true"></span>
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 20 22" width="14" height="14" aria-hidden="true" style="transform:rotate(18deg);">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 20 22" width="14" height="14" class="petal-div-l" aria-hidden="true">
     <path
       d="M0,10 C-6,6 -9,1 -8,-4 C-7.4,-8 -3.5,-9.5 -1.6,-6.8 C-1,-5.6 1,-5.6 1.6,-6.8 C3.5,-9.5 7.4,-8 8,-4 C9,1 6,6 0,10 Z"
       fill="var(--sakura)"
@@ -17,7 +17,7 @@ const { label } = Astro.props;
   </svg>
   {label && <span class="petal-divider-label">{label}</span>}
   {label && (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 20 22" width="14" height="14" aria-hidden="true" style="transform:rotate(-24deg);">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 20 22" width="14" height="14" class="petal-div-r" aria-hidden="true">
       <path
         d="M0,10 C-6,6 -9,1 -8,-4 C-7.4,-8 -3.5,-9.5 -1.6,-6.8 C-1,-5.6 1,-5.6 1.6,-6.8 C3.5,-9.5 7.4,-8 8,-4 C9,1 6,6 0,10 Z"
         fill="var(--sakura-2)"
