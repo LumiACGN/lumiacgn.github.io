@@ -1,25 +1,23 @@
 本站点包含或引用了以下第三方组件与字体资源：
 
-1. LXGW WenKai Screen / 霞鹜文楷 屏幕阅读版
+1. LXGW WenKai Screen / 霞鹜文楷 屏幕阅读版（自托管）
    来源：https://github.com/lxgw/LxgwWenKai
    作者：LXGW（落霞孤鹜）
    许可证：SIL Open Font License 1.1
 
-2. JetBrains Mono
+2. JetBrains Mono（自托管 via @fontsource/jetbrains-mono）
    来源：https://github.com/JetBrains/JetBrainsMono
    许可证：SIL Open Font License 1.1
 
-3. Shippori Mincho
-   来源：https://github.com/fontdasu/ShipporiMincho
-   许可证：SIL Open Font License 1.1
-
-4. Astro / @astrojs/rss / @astrojs/sitemap
+3. Astro / @astrojs/rss / @astrojs/sitemap / @astrojs/markdown-satteri
    来源：https://github.com/withastro/astro
    许可证：MIT
 
-5. Catppuccin Shiki Syntax Themes (catppuccin-mocha / catppuccin-latte)
-   来源：https://github.com/catppuccin/catppuccin
+4. Shiki / @shikijs/transformers（单色系 CSS 变量主题）
+   来源：https://github.com/shikijs/shiki
    许可证：MIT
 
-6. 站内氛围插画说明
-   - public/images/hero-portrait.jpg、hero-night.jpg、hero-bouquet.jpg 为用户自选提供并上传的个人收藏插画，原版权归各自画师与权利方所有。
+5. 插画
+   - src/assets/illustrations/night.jpg、bouquet.jpg、portrait.jpg 为第三方二次元插画作品，仅作个人非商业站点氛围点缀。
+   - 版权归原画师与对应权利方所有；画师署名信息正在补充中（配置入口：src/data/illustrations.ts 的 credit 字段）。
+   - 如原作者或权利方不希望展示，请联系站点维护者，将立即撤下。

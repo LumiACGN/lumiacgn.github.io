@@ -35,36 +35,6 @@ export const HERO_PROFILE_CODE = {
   note: '// 视觉延续「墨染樱」，内容专注工程本身',
 } as const;
 
-export const HERO_PORTRAITS = [
-  {
-    id: 'portrait',
-    label: '晴昼',
-    src: '/images/hero-portrait.jpg',
-    alt: '个人收藏二次元角色立绘',
-    caption: '个人收藏 · 晴昼',
-    seal: '路弥',
-    pos: 'center 14%',
-  },
-  {
-    id: 'night',
-    label: '夜色',
-    src: '/images/hero-night.jpg',
-    alt: '暗夜蓝光下的二次元少女侧影',
-    caption: '个人收藏 · 夜色',
-    seal: '墨樱',
-    pos: '54% 22%',
-  },
-  {
-    id: 'bouquet',
-    label: '花束',
-    src: '/images/hero-bouquet.jpg',
-    alt: '手持向日葵花束的二次元少女插画',
-    caption: '个人收藏 · 花束',
-    seal: '素笺',
-    pos: 'center 18%',
-  },
-] as const;
-
 export const TECH_STACK = [
   {
     domain: 'Languages',

@@ -1,9 +1,12 @@
 ---
-import { HERO_PORTRAITS, HERO_PROFILE_CODE, SITE } from '../data/site';
+import { Picture } from 'astro:assets';
+import { HERO_ART, ILLUSTRATIONS } from '../data/illustrations';
+import { HERO_PROFILE_CODE, SITE } from '../data/site';
 import HeroAtmosphere from './HeroAtmosphere.astro';
 import PetalSvg from './PetalSvg.astro';
 
-const defaultPortrait = HERO_PORTRAITS[0];
+const darkArt = ILLUSTRATIONS[HERO_ART.dark];
+const lightArt = ILLUSTRATIONS[HERO_ART.light];
 ---
 
 <section class="hero" aria-label="站点主视觉">
@@ -87,73 +90,69 @@ const defaultPortrait = HERO_PORTRAITS[0];
         <PetalSvg size={19} rotate={-28} class="hero-portrait-petal-tl" opacity={0.9} />
         <PetalSvg size={16} rotate={145} color="var(--sakura-2)" class="hero-portrait-petal-br" opacity={0.85} />
         <div class="art-frame-media">
-          <img
-            id="hero-portrait-img"
-            src={defaultPortrait.src}
-            alt={defaultPortrait.alt}
-            style={`object-position:${defaultPortrait.pos};`}
-            loading="eager"
-            decoding="async"
+          <Picture
+            src={darkArt.src}
+            alt={darkArt.alt}
+            formats={['avif', 'webp']}
+            widths={[360, 540, 720, 960]}
+            sizes="(max-width: 820px) 100vw, 420px"
+            loading="lazy"
+            fetchpriority="high"
+            style={`object-position:${darkArt.pos};`}
+            pictureAttributes={{ class: 'only-dark' }}
+          />
+          <Picture
+            src={lightArt.src}
+            alt={lightArt.alt}
+            formats={['avif', 'webp']}
+            widths={[360, 540, 720, 960]}
+            sizes="(max-width: 820px) 100vw, 420px"
+            loading="lazy"
+            fetchpriority="high"
+            style={`object-position:${lightArt.pos};`}
+            pictureAttributes={{ class: 'only-light' }}
           />
         </div>
-        <span id="hero-portrait-seal" class="hanko-seal is-duo hero-portrait-seal" aria-hidden="true">
-          {defaultPortrait.seal}
+        <span class="hanko-seal is-duo hero-portrait-seal only-dark" aria-hidden="true">
+          {darkArt.seal}
+        </span>
+        <span class="hanko-seal is-duo hero-portrait-seal only-light" aria-hidden="true">
+          {lightArt.seal}
         </span>
       </div>
 
       <div class="portrait-caption-row">
-        <span id="hero-portrait-caption" class="portrait-caption">{defaultPortrait.caption}</span>
-        <div class="portrait-switcher" role="group" aria-label="切换右侧氛围插画">
-          {HERO_PORTRAITS.map((p, idx) => (
-            <button
-              type="button"
-              class:list={['portrait-switch-btn', { 'is-active': idx === 0 }]}
-              data-src={p.src}
-              data-alt={p.alt}
-              data-caption={p.caption}
-              data-seal={p.seal}
-              data-pos={p.pos}
-              aria-pressed={idx === 0 ? 'true' : 'false'}
-            >
-              {p.label}
-            </button>
-          ))}
-        </div>
+        <span class="portrait-caption only-dark">
+          {darkArt.caption}
+          {darkArt.credit.artist && (
+            <>
+              {' · 画师 '}
+              {darkArt.credit.source ? (
+                <a href={darkArt.credit.source} target="_blank" rel="noopener noreferrer">
+                  {darkArt.credit.artist}
+                </a>
+              ) : (
+                darkArt.credit.artist
+              )}
+            </>
+          )}
+        </span>
+        <span class="portrait-caption only-light">
+          {lightArt.caption}
+          {lightArt.credit.artist && (
+            <>
+              {' · 画师 '}
+              {lightArt.credit.source ? (
+                <a href={lightArt.credit.source} target="_blank" rel="noopener noreferrer">
+                  {lightArt.credit.artist}
+                </a>
+              ) : (
+                lightArt.credit.artist
+              )}
+            </>
+          )}
+        </span>
       </div>
     </div>
   </div>
 </section>
-
-<script is:inline>
-  (() => {
-    const img = document.getElementById('hero-portrait-img');
-    const caption = document.getElementById('hero-portrait-caption');
-    const seal = document.getElementById('hero-portrait-seal');
-    const buttons = document.querySelectorAll('.portrait-switch-btn');
-
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const src = btn.getAttribute('data-src');
-        const alt = btn.getAttribute('data-alt');
-        const cap = btn.getAttribute('data-caption');
-        const s = btn.getAttribute('data-seal');
-        const pos = btn.getAttribute('data-pos');
-        if (!img || !src) return;
-        img.style.opacity = '0.25';
-        setTimeout(() => {
-          img.src = src;
-          img.alt = alt || '';
-          if (pos) img.style.objectPosition = pos;
-          if (caption && cap) caption.textContent = cap;
-          if (seal && s) seal.textContent = s;
-          img.style.opacity = '1';
-        }, 120);
-        buttons.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-pressed', String(active));
-        });
-      });
-    });
-  })();
-</script>
