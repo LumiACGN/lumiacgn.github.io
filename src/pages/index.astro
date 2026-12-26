@@ -26,9 +26,29 @@ function repoKey(repoUrl?: string): string {
   const m = repoUrl.match(/github\.com\/LumiACGN\/([^/?#]+)/i);
   return m ? m[1].toLowerCase() : '';
 }
+
+const homeJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.title,
+    url: SITE.url,
+    description: SITE.description,
+    inLanguage: 'zh-CN',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: SITE.owner,
+    alternateName: SITE.handle,
+    url: SITE.url,
+    sameAs: [SITE.githubUrl],
+    jobTitle: 'Software Engineer',
+  },
+];
 ---
 
-<BaseLayout>
+<BaseLayout jsonLd={homeJsonLd}>
   <HeroShowcase />
 
   <!-- 01 · 最新技术文章 -->

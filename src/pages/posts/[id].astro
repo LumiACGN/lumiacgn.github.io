@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PetalDivider from '../../components/PetalDivider.astro';
+import { SITE } from '../../data/site';
 import { fmtDate, getPosts, readingMinutes, slugifyTag } from '../../lib/posts';
 
 export async function getStaticPaths() {
@@ -23,6 +24,25 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const mins = readingMinutes(post);
 const pubDateStr = fmtDate(post.data.pubDate);
 const updatedDateStr = post.data.updatedDate ? fmtDate(post.data.updatedDate) : '';
+const postUrl = new URL(`/posts/${post.id}/`, SITE.url).toString();
+const postJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+  author: {
+    '@type': 'Person',
+    name: SITE.owner,
+    alternateName: SITE.handle,
+    url: SITE.url,
+  },
+  url: postUrl,
+  mainEntityOfPage: postUrl,
+  inLanguage: 'zh-CN',
+  keywords: post.data.tags.join(', '),
+};
 ---
 
 <BaseLayout
@@ -33,6 +53,7 @@ const updatedDateStr = post.data.updatedDate ? fmtDate(post.data.updatedDate) : 
   publishedTime={post.data.pubDate.toISOString()}
   modifiedTime={post.data.updatedDate?.toISOString()}
   tags={post.data.tags}
+  jsonLd={postJsonLd}
 >
   <article class="section-tight article-section">
     <div class="container">
