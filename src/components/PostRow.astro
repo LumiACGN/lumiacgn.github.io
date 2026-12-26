@@ -1,0 +1,38 @@
+---
+import { fmtDate, readingMinutes, type PostEntry } from '../lib/posts';
+
+interface Props {
+  post: PostEntry;
+  variant?: 'default' | 'home';
+  showPlaceholderBadge?: boolean;
+}
+
+const { post, variant = 'default', showPlaceholderBadge = variant === 'default' } = Astro.props;
+const mins = readingMinutes(post);
+---
+
+<a
+  href={`/posts/${post.id}/`}
+  class:list={['ledger-row', { 'is-home': variant === 'home' }]}
+  data-post-item={variant === 'default' ? '' : undefined}
+  data-category={variant === 'default' ? post.data.category : undefined}
+  data-tags={variant === 'default' ? post.data.tags.join(',') : undefined}
+  data-search={
+    variant === 'default'
+      ? `${post.data.title} ${post.data.description} ${post.data.tags.join(' ')}`.toLowerCase()
+      : undefined
+  }
+>
+  <span class="ledger-date">{fmtDate(post.data.pubDate)}</span>
+  {variant === 'default' && <span class="ledger-cat">{post.data.category}</span>}
+  <div class="ledger-title-wrap">
+    <div class="ledger-title">
+      {post.data.title}
+      {showPlaceholderBadge && post.data.placeholder && (
+        <span class="chip chip-mauve ledger-placeholder">占位</span>
+      )}
+    </div>
+    <div class="ledger-summary">{post.data.description}</div>
+  </div>
+  <span class="ledger-meta">{variant === 'home' ? post.data.category : `${mins} min`}</span>
+</a>

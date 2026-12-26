@@ -1,14 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PetalDivider from '../components/PetalDivider.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import { PROJECTS } from '../data/projects';
+import { getRepoStats } from '../lib/github';
 
-const categories = ['全部', '开源项目', '桌面配置', '占位示例'];
+const categories = ['全部', ...Array.from(new Set(PROJECTS.map((p) => p.category)))];
+const repoStats = await getRepoStats();
 
-function dotClass(lang: string) {
-  if (lang === 'Python') return 'lang-dot is-mauve';
-  if (lang === 'HTML') return 'lang-dot is-deep';
-  return 'lang-dot';
+function repoKey(repoUrl?: string): string {
+  if (!repoUrl) return '';
+  const m = repoUrl.match(/github\.com\/LumiACGN\/([^/?#]+)/i);
+  return m ? m[1].toLowerCase() : '';
 }
 ---
 
@@ -23,72 +26,43 @@ function dotClass(lang: string) {
     </div>
   </section>
 
-  <section class="section-tight" style="padding-bottom:4.5rem;">
+  <section class="section-tight section-page-end">
     <div class="container">
-      <div class="filter-tabs" style="margin-bottom:1.8rem;" role="tablist" aria-label="项目分类筛选">
-        {categories.map((cat, idx) => (
-          <button
-            type="button"
-            class:list={['filter-tab', { 'is-active': idx === 0 }]}
-            data-proj-filter={cat}
-            aria-pressed={idx === 0 ? 'true' : 'false'}
-          >
-            {cat}
-          </button>
-        ))}
+      <div class="filter-bar-plain">
+        <div class="filter-tabs" role="group" aria-label="项目分类筛选">
+          {categories.map((cat, idx) => (
+            <button
+              type="button"
+              class:list={['filter-tab', { 'is-active': idx === 0 }]}
+              data-proj-filter={cat}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+        <span id="proj-count" class="filter-count mono" aria-live="polite">
+          共 {PROJECTS.length} 项
+        </span>
       </div>
 
       <div class="grid-2">
         {PROJECTS.map((project) => (
-          <article class="ink-panel is-interactive project-card" data-proj-card data-category={project.category}>
-            <div class="project-card-head">
-              <div>
-                <h2 class="project-name" style="font-size:var(--fs-md);">{project.name}</h2>
-                <p style="font-size:var(--fs-sm);color:var(--sakura-ink);margin-top:0.2rem;">{project.subtitle}</p>
-              </div>
-              <span class:list={['chip', project.placeholder ? 'chip-mauve' : 'chip-sakura']}>
-                {project.category}
-              </span>
-            </div>
-
-            <p class="project-desc">{project.description}</p>
-
-            <ul class="project-highlights">
-              {project.highlights.map((hl) => (
-                <li>{hl}</li>
-              ))}
-            </ul>
-
-            <div class="project-footer">
-              <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
-                <span class="lang-badge">
-                  <span class={dotClass(project.language)} aria-hidden="true"></span>
-                  <span>{project.language}</span>
-                </span>
-                <div class="project-tags">
-                  {project.stack.filter((tech) => tech !== project.language).map((tech) => (
-                    <span class="chip" style="padding:0.12rem 0.48rem;">{tech}</span>
-                  ))}
-                </div>
-              </div>
-              <div style="display:flex;gap:0.85rem;">
-                {project.demoUrl && (
-                  <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" class="project-link">
-                    在线 ↗
-                  </a>
-                )}
-                {project.repoUrl && (
-                  <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" class="project-link">
-                    仓库 ↗
-                  </a>
-                )}
-              </div>
-            </div>
-          </article>
+          <ProjectCard
+            project={project}
+            stats={repoStats.get(repoKey(project.repoUrl))}
+            headingTag="h2"
+            statusMode="category"
+            maxHighlights={6}
+          />
         ))}
       </div>
 
-      <div style="margin-top:3rem;">
+      <p id="proj-empty" class="empty-state" hidden>
+        该分类下暂无项目，试试切换其他分类。
+      </p>
+
+      <div class="end-divider-wrap">
         <PetalDivider label="MORE TO BUILD" />
       </div>
     </div>
@@ -98,7 +72,9 @@ function dotClass(lang: string) {
 <script is:inline>
   (() => {
     const buttons = document.querySelectorAll('[data-proj-filter]');
-    const cards = document.querySelectorAll('[data-proj-card]');
+    const cards = Array.from(document.querySelectorAll('[data-proj-card]'));
+    const countEl = document.getElementById('proj-count');
+    const emptyEl = document.getElementById('proj-empty');
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const cat = btn.getAttribute('data-proj-filter') || '全部';
@@ -107,11 +83,14 @@ function dotClass(lang: string) {
           b.classList.toggle('is-active', on);
           b.setAttribute('aria-pressed', String(on));
         });
+        let shown = 0;
         cards.forEach((card) => {
           const match = cat === '全部' || card.getAttribute('data-category') === cat;
           card.hidden = !match;
-          card.style.display = match ? '' : 'none';
+          if (match) shown += 1;
         });
+        if (countEl) countEl.textContent = `显示 ${shown} / ${cards.length} 项`;
+        if (emptyEl) emptyEl.hidden = shown > 0;
       });
     });
   })();

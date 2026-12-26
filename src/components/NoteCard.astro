@@ -1,0 +1,55 @@
+---
+import { render } from 'astro:content';
+import { fmtDate, type NoteEntry } from '../lib/posts';
+
+interface Props {
+  note: NoteEntry;
+  mode?: 'home' | 'list';
+}
+
+const { note, mode = 'list' } = Astro.props;
+const { Content } = await render(note);
+const dateStr = fmtDate(note.data.updatedAt);
+const searchText = `${note.data.title} ${note.data.summary} ${note.data.category} ${note.data.lang} ${note.body ?? ''}`.toLowerCase();
+---
+
+<article
+  id={mode === 'list' ? note.id : undefined}
+  class="card snippet-card"
+  data-note-card={mode === 'list' ? '' : undefined}
+  data-category={mode === 'list' ? note.data.category : undefined}
+  data-search={mode === 'list' ? searchText : undefined}
+>
+  <div class="snippet-head">
+    <div class="snippet-badges">
+      <span class="chip chip-sakura">{note.data.category}</span>
+      {mode === 'list' && note.data.placeholder && <span class="chip chip-mauve">占位</span>}
+    </div>
+    {mode === 'list' ? (
+      <a
+        href={`#${note.id}`}
+        class="note-anchor mono"
+        data-copy-link
+        title="点击复制锚点链接"
+      >
+        #{note.id} · {dateStr}
+      </a>
+    ) : (
+      <span class="note-date mono">{dateStr}</span>
+    )}
+  </div>
+
+  {mode === 'list' ? (
+    <h2 class="snippet-title is-list">{note.data.title}</h2>
+  ) : (
+    <h3 class="snippet-title">
+      <a href={`/notes/#${note.id}`}>{note.data.title}</a>
+    </h3>
+  )}
+
+  <p class="snippet-summary">{note.data.summary}</p>
+
+  <div class="snippet-body">
+    <Content />
+  </div>
+</article>

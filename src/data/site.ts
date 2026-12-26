@@ -100,6 +100,16 @@ export const EXPERIENCE_TIMELINE = [
   },
 ] as const;
 
+export const NOW = {
+  updatedAt: '2026-12-26',
+  items: [
+    '[占位] 完善 lumiacgn.github.io 独立站设计与内容迁移，接入构建时 GitHub 数据。',
+    '[占位] 持续迭代 niri + Quickshell (Clavis Shell) 侧边栏农历与 AI 用量扩展。',
+    '[占位] 整理个人常用的 CLI 安装器模板与 Linux Wayland 调试笔记。',
+  ],
+  placeholder: true,
+} as const;
+
 export const CONTACT_LINKS = [
   { label: 'GitHub', value: 'github.com/LumiACGN', href: 'https://github.com/LumiACGN', external: true },
   { label: 'RSS', value: '/rss.xml', href: '/rss.xml', external: false },

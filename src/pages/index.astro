@@ -1,41 +1,38 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroShowcase from '../components/HeroShowcase.astro';
-import PetalDivider from '../components/PetalDivider.astro';
-import { TECH_STACK, WORKSTATION_SPEC } from '../data/site';
+import PostRow from '../components/PostRow.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import NoteCard from '../components/NoteCard.astro';
+import { NOW, SITE } from '../data/site';
 import { PROJECTS } from '../data/projects';
-import { TIL_NOTES } from '../data/notes';
+import { getRecentCommits, getRepoStats } from '../lib/github';
+import { fmtDate, getNotes, getPosts } from '../lib/posts';
 
-const allPosts = (await getCollection('posts')).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
+const allPosts = await getPosts();
 const featuredPost = allPosts.find((p) => p.data.featured) ?? allPosts[0];
-const otherPosts = allPosts.filter((p) => p.id !== featuredPost?.id);
+const otherPosts = allPosts.filter((p) => p.id !== featuredPost?.id).slice(0, 4);
 
 const featuredProjects = PROJECTS.filter((p) => p.featured).slice(0, 4);
-const homeNotes = TIL_NOTES.slice(0, 3);
+const homeNotes = (await getNotes()).slice(0, 3);
 
-function fmtDate(d: Date) {
-  return d.toISOString().slice(0, 10);
-}
+const [repoStats, recentCommits] = await Promise.all([
+  getRepoStats(),
+  getRecentCommits(6),
+]);
 
-function dotClass(lang: string) {
-  if (lang === 'Python') return 'lang-dot is-mauve';
-  if (lang === 'HTML') return 'lang-dot is-deep';
-  return 'lang-dot';
+function repoKey(repoUrl?: string): string {
+  if (!repoUrl) return '';
+  const m = repoUrl.match(/github\.com\/LumiACGN\/([^/?#]+)/i);
+  return m ? m[1].toLowerCase() : '';
 }
 ---
 
 <BaseLayout>
   <HeroShowcase />
 
-  <div class="container">
-    <PetalDivider label="ENGINEERING · SUMI-ZAKURA" />
-  </div>
-
   <!-- 01 · 最新技术文章 -->
-  <section class="section" aria-labelledby="sec-blog">
+  <section class="section home-section-first" aria-labelledby="sec-blog">
     <div class="container">
       <div class="section-head">
         <div>
@@ -49,60 +46,47 @@ function dotClass(lang: string) {
         </a>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr));gap:1.6rem;align-items:stretch;">
+      <div class="home-blog-grid">
         {featuredPost && (
           <a href={`/posts/${featuredPost.id}/`} class="ink-panel is-interactive featured-post-card">
             <div>
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
+              <div class="featured-post-meta">
                 <span class="chip chip-sakura">{featuredPost.data.category}</span>
-                <span class="mono" style="font-size:var(--fs-2xs);color:var(--text-muted);">
-                  {fmtDate(featuredPost.data.pubDate)} · 约 {featuredPost.data.readingMinutes} 分钟
+                <span class="mono featured-post-date">
+                  {fmtDate(featuredPost.data.pubDate)}
                 </span>
               </div>
               <h3 class="featured-post-title">{featuredPost.data.title}</h3>
-              <p class="featured-post-desc" style="margin-top:0.75rem;">
-                {featuredPost.data.description}
-              </p>
+              <p class="featured-post-desc">{featuredPost.data.description}</p>
             </div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;padding-top:0.75rem;border-top:1px dashed var(--border-subtle);">
+            <div class="featured-post-foot">
               <div class="project-tags">
                 {featuredPost.data.tags.slice(0, 3).map((tag) => (
                   <span class="chip">#{tag}</span>
                 ))}
               </div>
-              <span class="mono" style="font-size:var(--fs-xs);color:var(--sakura-ink);">阅读全文 →</span>
+              <span class="mono featured-post-cta">阅读全文 →</span>
             </div>
           </a>
         )}
 
-        <div class="ledger-list" style="display:flex;flex-direction:column;justify-content:center;">
+        <div class="ledger-list ledger-home-list">
           {otherPosts.map((post) => (
-            <a href={`/posts/${post.id}/`} class="ledger-row" style="grid-template-columns:96px minmax(0, 1fr) auto;">
-              <span class="ledger-date">{fmtDate(post.data.pubDate)}</span>
-              <div class="ledger-title-wrap">
-                <div class="ledger-title">{post.data.title}</div>
-                <div class="ledger-summary">{post.data.description}</div>
-              </div>
-              <span class="ledger-meta">{post.data.category}</span>
-            </a>
+            <PostRow post={post} variant="home" />
           ))}
         </div>
       </div>
     </div>
   </section>
 
-  <div class="container">
-    <PetalDivider />
-  </div>
-
   <!-- 02 · 开源与造物 -->
-  <section class="section" aria-labelledby="sec-projects">
+  <section class="section home-section-ruled" aria-labelledby="sec-projects">
     <div class="container">
       <div class="section-head">
         <div>
           <p class="section-index">02 · OPEN SOURCE &amp; PROJECTS</p>
           <h2 id="sec-projects" class="section-title">开源与项目</h2>
-          <p class="section-desc">收录 GitHub 上真实公开的仓库与桌面扩展，并预留可替换的占位项目槽位。</p>
+          <p class="section-desc">收录 GitHub 上真实公开的仓库与桌面扩展，构建时自动同步仓库统计。</p>
         </div>
         <a href="/projects/" class="section-more">
           <span>全部项目</span>
@@ -112,62 +96,23 @@ function dotClass(lang: string) {
 
       <div class="grid-2">
         {featuredProjects.map((project) => (
-          <article class="ink-panel is-interactive project-card">
-            <div class="project-card-head">
-              <div>
-                <h3 class="project-name">{project.name}</h3>
-                <p style="font-size:var(--fs-xs);color:var(--sakura-ink);margin-top:0.2rem;">{project.subtitle}</p>
-              </div>
-              <span class:list={['chip', project.placeholder ? 'chip-mauve' : 'chip-sakura']}>
-                {project.status}
-              </span>
-            </div>
-            <p class="project-desc">{project.description}</p>
-            <ul class="project-highlights">
-              {project.highlights.slice(0, 3).map((hl) => (
-                <li>{hl}</li>
-              ))}
-            </ul>
-            <div class="project-footer">
-              <div style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap;">
-                <span class="lang-badge">
-                  <span class={dotClass(project.language)} aria-hidden="true"></span>
-                  <span>{project.language}</span>
-                </span>
-                <div class="project-tags">
-                  {project.stack.filter((tech) => tech !== project.language).slice(0, 2).map((tech) => (
-                    <span>{tech}</span>
-                  ))}
-                </div>
-              </div>
-              {project.repoUrl ? (
-                <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" class="project-link">
-                  <span>GitHub ↗</span>
-                </a>
-              ) : (
-                <a href="/projects/" class="project-link">
-                  <span>占位说明 →</span>
-                </a>
-              )}
-            </div>
-          </article>
+          <ProjectCard
+            project={project}
+            stats={repoStats.get(repoKey(project.repoUrl))}
+          />
         ))}
       </div>
     </div>
   </section>
 
-  <div class="container">
-    <PetalDivider />
-  </div>
-
   <!-- 03 · 碎片笔记与代码片段 -->
-  <section class="section" aria-labelledby="sec-notes">
+  <section class="section home-section-ruled" aria-labelledby="sec-notes">
     <div class="container">
       <div class="section-head">
         <div>
           <p class="section-index">03 · TIL &amp; SNIPPETS</p>
           <h2 id="sec-notes" class="section-title">碎片笔记与代码片段</h2>
-          <p class="section-desc">日常高频命令、配置模板与踩坑记录，支持一键复制与按技术栈筛选。</p>
+          <p class="section-desc">日常高频命令、配置模板与踩坑记录，支持语法高亮、锚点链接与一键复制。</p>
         </div>
         <a href="/notes/" class="section-more">
           <span>查看全部笔记</span>
@@ -177,108 +122,83 @@ function dotClass(lang: string) {
 
       <div class="snippet-grid">
         {homeNotes.map((note) => (
-          <article class="ink-panel snippet-card">
-            <div class="snippet-head">
-              <span class="chip chip-sakura">{note.category}</span>
-              <span class="mono" style="font-size:var(--fs-2xs);color:var(--text-muted);">{note.updatedAt}</span>
-            </div>
-            <h3 class="snippet-title">
-              <a href={`/notes/#${note.id}`}>{note.title}</a>
-            </h3>
-            <p class="snippet-summary">{note.summary}</p>
-            <div class="snippet-code-wrap">
-              <div class="snippet-code-bar">
-                <span>{note.lang}</span>
-                <button type="button" class="code-copy-btn" data-copy-target={`home-code-${note.id}`}>
-                  复制
-                </button>
-              </div>
-              <pre><code id={`home-code-${note.id}`}>{note.code}</code></pre>
-            </div>
-          </article>
+          <NoteCard note={note} mode="home" />
         ))}
       </div>
     </div>
   </section>
 
-  <div class="container">
-    <PetalDivider />
-  </div>
-
-  <!-- 04 · 技术栈与工作台 -->
-  <section class="section" aria-labelledby="sec-stack">
+  <!-- 04 · Now · 最近在做 & GitHub 提交 -->
+  <section class="section home-section-ruled" aria-labelledby="sec-now">
     <div class="container">
       <div class="section-head">
         <div>
-          <p class="section-index">04 · STACK &amp; WORKSTATION</p>
-          <h2 id="sec-stack" class="section-title">技术栈与工作台</h2>
-          <p class="section-desc">常用语言、桌面环境与构建工具一览；完整经历时间线与站点致谢收录于关于页。</p>
+          <p class="section-index">04 · NOW &amp; ACTIVITY</p>
+          <h2 id="sec-now" class="section-title">最近在做</h2>
+          <p class="section-desc">当前投入的工程方向与最近公开提交；技术栈与工作台详情收于关于页。</p>
         </div>
         <a href="/about/" class="section-more">
-          <span>关于与工作台详情</span>
+          <span>技术栈与 Uses</span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
       </div>
 
       <div class="grid-2">
-        <div class="ink-panel">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
-            <h3 style="font-family:var(--font-display);font-size:var(--fs-md);color:var(--text-primary);letter-spacing:var(--track-cjk);">
-              技术栈矩阵
-            </h3>
-            <span class="chip chip-sakura">Stack</span>
+        <div class="card now-card">
+          <div class="card-head-row">
+            <h3 class="card-heading">Now</h3>
+            <span class="mono now-updated">更新于 {NOW.updatedAt}</span>
           </div>
-          <div class="stack-grid">
-            {TECH_STACK.map((group) => (
-              <div class="stack-group">
-                <p class="stack-domain">{group.domain}</p>
-                <h4 class="stack-label">{group.label}</h4>
-                <div class="stack-items">
-                  {group.items.map((item) => (
-                    <span class="chip" style="font-size:var(--fs-2xs);padding:0.14rem 0.48rem;">{item}</span>
-                  ))}
-                </div>
-              </div>
+          <ul class="now-list">
+            {NOW.items.map((item) => (
+              <li>{item}</li>
             ))}
-          </div>
+          </ul>
+          {NOW.placeholder && (
+            <p class="now-hint mono">编辑 src/data/site.ts 的 NOW 常量即可替换为真实近况。</p>
+          )}
         </div>
 
-        <div class="ink-panel">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
-            <h3 style="font-family:var(--font-display);font-size:var(--fs-md);color:var(--text-primary);letter-spacing:var(--track-cjk);">
-              开发环境档案
-            </h3>
-            <span class="chip chip-mauve">~/uses</span>
+        <div class="card now-card">
+          <div class="card-head-row">
+            <h3 class="card-heading">GitHub 最近提交</h3>
+            <a
+              href={SITE.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-link mono"
+            >
+              @LumiACGN ↗
+            </a>
           </div>
-          <div class="spec-rows">
-            {WORKSTATION_SPEC.map((row) => (
-              <div class="spec-row">
-                <span class="spec-key">{row.key}</span>
-                <span class="spec-val">{row.val}</span>
-              </div>
-            ))}
-          </div>
+          {recentCommits.length > 0 ? (
+            <ul class="commit-feed">
+              {recentCommits.map((c) => (
+                <li class="commit-row">
+                  <a
+                    href={c.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="commit-link"
+                  >
+                    <span class="commit-repo mono">{c.repo}</span>
+                    <span class="commit-sha mono">{c.sha7}</span>
+                    <span class="commit-msg">{c.message}</span>
+                    <span class="commit-date mono">{c.date ? fmtDate(new Date(c.date)) : ''}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="commit-fallback">
+              构建环境暂未获取到提交记录，可直接
+              <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer" class="text-link">
+                在 GitHub 查看动态 ↗
+              </a>
+            </p>
+          )}
         </div>
       </div>
     </div>
   </section>
 </BaseLayout>
-
-<script is:inline>
-  (() => {
-    document.querySelectorAll('[data-copy-target]').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const targetId = btn.getAttribute('data-copy-target');
-        const el = targetId ? document.getElementById(targetId) : null;
-        if (!el) return;
-        try {
-          await navigator.clipboard.writeText(el.textContent || '');
-          btn.textContent = '已复制 ✓';
-        } catch {
-          btn.textContent = '复制失败';
-        }
-        setTimeout(() => (btn.textContent = '复制'), 1800);
-      });
-    });
-  })();
-</script>

@@ -1,0 +1,105 @@
+---
+import type { ProjectItem } from '../data/projects';
+import type { RepoStats } from '../lib/github';
+import { fmtDate } from '../lib/posts';
+
+interface Props {
+  project: ProjectItem;
+  stats?: RepoStats;
+  headingTag?: 'h2' | 'h3';
+  statusMode?: 'status' | 'category';
+  maxHighlights?: number;
+}
+
+const {
+  project,
+  stats,
+  headingTag = 'h3',
+  statusMode = 'status',
+  maxHighlights = 3,
+} = Astro.props;
+
+const Heading = headingTag;
+const isClickable = Boolean(project.repoUrl);
+const badgeText = statusMode === 'category' ? project.category : project.status;
+const pushedLabel = stats?.pushedAt ? fmtDate(new Date(stats.pushedAt)) : '';
+---
+
+<article
+  id={project.id}
+  class:list={['card', 'project-card', { 'is-clickable': isClickable }]}
+  data-proj-card
+  data-category={project.category}
+>
+  <div class="project-card-head">
+    <div>
+      <Heading class="project-name">
+        {project.repoUrl ? (
+          <a
+            href={project.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="stretched"
+          >
+            {project.name}
+          </a>
+        ) : (
+          project.name
+        )}
+      </Heading>
+      <p class="project-subtitle">{project.subtitle}</p>
+    </div>
+    <span class:list={['chip', project.placeholder ? 'chip-mauve' : 'chip-sakura']}>
+      {badgeText}
+    </span>
+  </div>
+
+  <p class="project-desc">{project.description}</p>
+
+  <ul class="project-highlights">
+    {project.highlights.slice(0, maxHighlights).map((hl) => (
+      <li>{hl}</li>
+    ))}
+  </ul>
+
+  {stats && (
+    <p class="project-stats mono">
+      <span>★ {stats.stars}</span>
+      {pushedLabel && <span>· 更新于 {pushedLabel}</span>}
+      {stats.license && <span>· {stats.license}</span>}
+    </p>
+  )}
+
+  <div class="project-footer">
+    <div class="project-meta-left">
+      <span class="lang-text">{project.language}</span>
+      <div class="project-tags">
+        {project.stack
+          .filter((tech) => tech !== project.language)
+          .slice(0, statusMode === 'category' ? 4 : 2)
+          .map((tech) => (
+            <span class="chip chip-compact">{tech}</span>
+          ))}
+      </div>
+    </div>
+    <div class="project-links">
+      {project.demoUrl && (
+        <a
+          href={project.demoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="project-link project-link-secondary"
+        >
+          在线 ↗
+        </a>
+      )}
+      {project.repoUrl ? (
+        <span class="project-link" aria-hidden="true">GitHub ↗</span>
+      ) : (
+        <a href="/projects/" class="project-link project-link-secondary">
+          占位说明 →
+        </a>
+      )}
+    </div>
+  </div>
+</article>
