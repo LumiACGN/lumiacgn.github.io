@@ -55,7 +55,7 @@ function dotClass(lang: string) {
             <div>
               <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
                 <span class="chip chip-sakura">{featuredPost.data.category}</span>
-                <span class="mono" style="font-size:0.78rem;color:var(--text-muted);">
+                <span class="mono" style="font-size:var(--fs-2xs);color:var(--text-muted);">
                   {fmtDate(featuredPost.data.pubDate)} · 约 {featuredPost.data.readingMinutes} 分钟
                 </span>
               </div>
@@ -70,7 +70,7 @@ function dotClass(lang: string) {
                   <span class="chip">#{tag}</span>
                 ))}
               </div>
-              <span class="mono" style="font-size:0.8rem;color:var(--sakura);">阅读全文 →</span>
+              <span class="mono" style="font-size:var(--fs-xs);color:var(--sakura-ink);">阅读全文 →</span>
             </div>
           </a>
         )}
@@ -116,7 +116,7 @@ function dotClass(lang: string) {
             <div class="project-card-head">
               <div>
                 <h3 class="project-name">{project.name}</h3>
-                <p style="font-size:0.84rem;color:var(--sakura);margin-top:0.2rem;">{project.subtitle}</p>
+                <p style="font-size:var(--fs-xs);color:var(--sakura-ink);margin-top:0.2rem;">{project.subtitle}</p>
               </div>
               <span class:list={['chip', project.placeholder ? 'chip-mauve' : 'chip-sakura']}>
                 {project.status}
@@ -180,7 +180,7 @@ function dotClass(lang: string) {
           <article class="ink-panel snippet-card">
             <div class="snippet-head">
               <span class="chip chip-sakura">{note.category}</span>
-              <span class="mono" style="font-size:0.74rem;color:var(--text-muted);">{note.updatedAt}</span>
+              <span class="mono" style="font-size:var(--fs-2xs);color:var(--text-muted);">{note.updatedAt}</span>
             </div>
             <h3 class="snippet-title">
               <a href={`/notes/#${note.id}`}>{note.title}</a>
@@ -223,7 +223,7 @@ function dotClass(lang: string) {
       <div class="grid-2">
         <div class="ink-panel">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
-            <h3 style="font-family:var(--font-display);font-size:1.25rem;color:var(--text-primary);letter-spacing:0.04em;">
+            <h3 style="font-family:var(--font-display);font-size:var(--fs-md);color:var(--text-primary);letter-spacing:var(--track-cjk);">
               技术栈矩阵
             </h3>
             <span class="chip chip-sakura">Stack</span>
@@ -235,7 +235,7 @@ function dotClass(lang: string) {
                 <h4 class="stack-label">{group.label}</h4>
                 <div class="stack-items">
                   {group.items.map((item) => (
-                    <span class="chip" style="font-size:0.72rem;padding:0.14rem 0.48rem;">{item}</span>
+                    <span class="chip" style="font-size:var(--fs-2xs);padding:0.14rem 0.48rem;">{item}</span>
                   ))}
                 </div>
               </div>
@@ -245,7 +245,7 @@ function dotClass(lang: string) {
 
         <div class="ink-panel">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
-            <h3 style="font-family:var(--font-display);font-size:1.25rem;color:var(--text-primary);letter-spacing:0.04em;">
+            <h3 style="font-family:var(--font-display);font-size:var(--fs-md);color:var(--text-primary);letter-spacing:var(--track-cjk);">
               开发环境档案
             </h3>
             <span class="chip chip-mauve">~/uses</span>

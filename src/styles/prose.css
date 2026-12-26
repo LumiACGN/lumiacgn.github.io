@@ -19,7 +19,7 @@
   font-weight: 500;
   line-height: 1.28;
   color: var(--text-primary);
-  letter-spacing: 0.03em;
+  letter-spacing: var(--track-cjk);
   margin-block: 0.65rem 0.9rem;
 }
 
@@ -29,7 +29,7 @@
   align-items: center;
   gap: 0.55rem 1.15rem;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   color: var(--text-muted);
 }
 
@@ -43,12 +43,12 @@
   border: 1px dashed var(--border-strong);
   background: var(--sakura-soft);
   color: var(--text-body);
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   line-height: 1.65;
 }
 
 .placeholder-notice strong {
-  color: var(--sakura);
+  color: var(--sakura-ink);
 }
 
 /* 卷目 · Sticky TOC */
@@ -61,9 +61,9 @@
 
 .toc-heading {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  letter-spacing: 0.14em;
-  color: var(--sakura);
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--track-label);
+  color: var(--sakura-ink);
   margin-bottom: 0.75rem;
 }
 
@@ -74,7 +74,7 @@
 
 .toc-link {
   display: block;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--text-secondary);
   line-height: 1.45;
   padding-block: 0.15rem;
@@ -83,22 +83,22 @@
 
 .toc-link.depth-3 {
   padding-left: 0.9rem;
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   color: var(--text-muted);
 }
 
 .toc-link:hover,
 .toc-link.is-active {
-  color: var(--sakura);
+  color: var(--sakura-ink);
   transform: translateX(2px);
 }
 
 /* 正文 Markdown 排版 */
 .prose {
   color: var(--text-body);
-  font-size: 1.01rem;
+  font-size: 1.0625rem;
   line-height: 1.88;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
 }
 
 .prose > * + * {
@@ -107,7 +107,7 @@
 
 .prose h2 {
   font-family: var(--font-display);
-  font-size: 1.52rem;
+  font-size: var(--fs-lg);
   font-weight: 500;
   color: var(--text-primary);
   margin-top: 2.3em;
@@ -142,7 +142,7 @@
 
 .prose h3 {
   font-family: var(--font-display);
-  font-size: 1.22rem;
+  font-size: var(--fs-md);
   font-weight: 500;
   color: var(--text-primary);
   margin-top: 1.8em;
@@ -151,7 +151,7 @@
 }
 
 .prose a {
-  color: var(--sakura);
+  color: var(--sakura-ink);
   border-bottom: 1px solid var(--border-inner-sakura);
   transition: border-color 0.2s ease;
 }
@@ -162,7 +162,8 @@
 
 .prose strong {
   color: var(--text-primary);
-  font-weight: 600;
+  font-weight: inherit;
+  background: linear-gradient(transparent 62%, var(--sakura-soft) 0);
 }
 
 .prose blockquote {
@@ -197,7 +198,7 @@
 }
 
 .prose li::marker {
-  color: var(--sakura);
+  color: var(--sakura-ink);
 }
 
 .prose hr {
@@ -220,7 +221,7 @@
 .prose table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   border: 1px solid var(--border-outer);
   border-radius: var(--radius-sm);
   overflow: hidden;
@@ -238,10 +239,10 @@
 
 .prose th {
   background: var(--bg-elevated);
-  color: var(--sakura);
+  color: var(--sakura-ink);
   font-family: var(--font-mono);
   font-weight: 500;
-  font-size: 0.82rem;
+  font-size: var(--fs-xs);
 }
 
 .prose tr:last-child td {
@@ -266,7 +267,7 @@
   background: var(--bg-elevated);
   border-bottom: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: var(--fs-2xs);
 }
 
 .code-block-lang {
@@ -277,14 +278,14 @@
 .code-copy-btn {
   padding: 0.18rem 0.58rem;
   border-radius: 4px;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-control);
   color: var(--text-secondary);
-  font-size: 0.72rem;
+  font-size: var(--fs-2xs);
   transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
 }
 
 .code-copy-btn:hover {
-  color: var(--sakura);
+  color: var(--sakura-ink);
   border-color: var(--border-strong);
   background: var(--sakura-soft);
 }
@@ -293,7 +294,7 @@
   margin: 0;
   padding: 1.05rem 1.15rem;
   overflow-x: auto;
-  font-size: 0.86rem;
+  font-size: var(--fs-sm);
   line-height: 1.68;
   border-radius: var(--radius-md);
   background-color: var(--bg-code);
@@ -378,13 +379,13 @@
 
 .article-nav-label {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: var(--sakura);
+  font-size: var(--fs-2xs);
+  color: var(--sakura-ink);
 }
 
 .article-nav-title {
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: var(--fs-base);
   color: var(--text-primary);
 }
 

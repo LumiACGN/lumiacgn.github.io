@@ -34,35 +34,35 @@
   gap: 0.48rem;
   padding: 0.62rem 1.25rem;
   border-radius: var(--radius-sm);
-  font-size: 0.92rem;
-  letter-spacing: 0.04em;
+  font-size: var(--fs-sm);
+  letter-spacing: var(--track-cjk);
   transition: transform 0.2s var(--ease-ink), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
   white-space: nowrap;
 }
 
 .btn-primary {
-  background: var(--sakura);
+  background: var(--accent-fill);
   color: var(--text-on-accent);
-  border: 1px solid var(--sakura);
+  border: 1px solid var(--accent-fill);
   font-weight: 500;
 }
 
 .btn-primary:hover {
   transform: translateY(-1px);
   box-shadow: 0 8px 22px var(--sakura-glow);
-  background: var(--sakura-2);
-  border-color: var(--sakura-2);
+  background: var(--accent-fill-hover);
+  border-color: var(--accent-fill-hover);
 }
 
 .btn-ghost {
   background: var(--bg-surface-flat);
   color: var(--text-primary);
-  border: 1px solid var(--border-outer);
+  border: 1px solid var(--border-control);
 }
 
 .btn-ghost:hover {
   border-color: var(--sakura);
-  color: var(--sakura);
+  color: var(--sakura-ink);
   background: var(--sakura-soft);
 }
 
@@ -73,15 +73,15 @@
   padding: 0.18rem 0.62rem;
   border-radius: 4px;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: var(--fs-2xs);
   color: var(--text-secondary);
   border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
-  letter-spacing: 0.02em;
+  letter-spacing: var(--track-cjk);
 }
 
 .chip-sakura {
-  color: var(--sakura);
+  color: var(--sakura-ink);
   border-color: var(--border-inner-sakura);
   background: var(--sakura-soft);
 }
@@ -105,7 +105,7 @@
 .filter-tab {
   padding: 0.42rem 0.9rem;
   border-radius: var(--radius-sm);
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   color: var(--text-secondary);
   border: 1px solid var(--border-subtle);
   background: transparent;
@@ -114,11 +114,11 @@
 
 .filter-tab:hover {
   color: var(--text-primary);
-  border-color: var(--border-outer);
+  border-color: var(--border-control);
 }
 
 .filter-tab.is-active {
-  color: var(--sakura);
+  color: var(--sakura-ink);
   border-color: var(--border-strong);
   background: var(--sakura-soft);
 }
@@ -175,7 +175,7 @@
   background: var(--stamp);
   color: #fff4f8;
   font-family: var(--font-display);
-  font-size: 1.38rem;
+  font-size: var(--fs-lg);
   line-height: 1;
   position: relative;
   box-shadow: 0 4px 12px rgba(212, 87, 127, 0.28);
@@ -196,8 +196,8 @@
   width: 38px;
   height: 52px;
   writing-mode: vertical-rl;
-  font-size: 0.96rem;
-  letter-spacing: 0.14em;
+  font-size: var(--fs-base);
+  letter-spacing: var(--track-label);
 }
 
 /* === 4. 花瓣分割线 === */
@@ -207,7 +207,7 @@
   justify-content: center;
   gap: 1rem;
   margin-block: 0.5rem;
-  color: var(--sakura);
+  color: var(--sakura-ink);
 }
 
 .petal-divider-line {
@@ -219,8 +219,8 @@
 
 .petal-divider-label {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--track-label);
   color: var(--text-muted);
 }
 
@@ -258,8 +258,8 @@
 .hero-vertical-rail {
   writing-mode: vertical-rl;
   font-family: var(--font-display);
-  font-size: 0.84rem;
-  letter-spacing: 0.34em;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.3em;
   color: var(--text-muted);
   padding-block: 0.5rem;
   border-right: 1px solid var(--border-inner-sakura);
@@ -273,9 +273,9 @@
 
 .hero-prompt {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: var(--fs-xs);
   color: var(--text-secondary);
-  letter-spacing: 0.03em;
+  letter-spacing: var(--track-cjk);
   margin-bottom: 0.95rem;
   display: inline-flex;
   align-items: center;
@@ -287,15 +287,15 @@
 }
 
 .hero-prompt .prompt-sigil {
-  color: var(--sakura);
+  color: var(--sakura-ink);
 }
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.8rem, 6vw, 4.65rem);
+  font-size: var(--fs-display);
   font-weight: 500;
   line-height: 1.08;
-  letter-spacing: 0.09em;
+  letter-spacing: var(--track-display);
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -324,13 +324,13 @@
 .hero-underline-wrap svg.wave {
   width: 100%;
   height: 14px;
-  color: var(--sakura);
+  color: var(--sakura-ink);
 }
 
 .hero-subtitle {
   font-size: clamp(0.92rem, 1.2vw, 1.02rem);
   color: var(--text-secondary);
-  letter-spacing: 0.06em;
+  letter-spacing: var(--track-display);
   margin-bottom: 1.35rem;
 }
 
@@ -361,7 +361,7 @@
   box-shadow: var(--shadow-soft);
   overflow: hidden;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: var(--fs-xs);
   line-height: 1.72;
 }
 
@@ -372,7 +372,7 @@
   padding: 0.46rem 0.9rem;
   background: var(--bg-elevated);
   border-bottom: 1px solid var(--border-subtle);
-  font-size: 0.74rem;
+  font-size: var(--fs-2xs);
   color: var(--text-muted);
 }
 
@@ -399,7 +399,7 @@
 
 .tk-kw { color: var(--mauve); }
 .tk-key { color: var(--text-primary); }
-.tk-str { color: var(--sakura); }
+.tk-str { color: var(--sakura-ink); }
 .tk-com { color: var(--text-muted); }
 .tk-punc { color: var(--text-secondary); }
 
@@ -416,7 +416,7 @@
   align-items: center;
   gap: 0.55rem 1.15rem;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: var(--fs-2xs);
   color: var(--text-muted);
 }
 
@@ -429,10 +429,10 @@
 .hero-shortcut-item kbd {
   padding: 0.08rem 0.38rem;
   border-radius: 4px;
-  border: 1px solid var(--border-outer);
+  border: 1px solid var(--border-control);
   background: var(--bg-surface-flat);
-  color: var(--sakura);
-  font-size: 0.7rem;
+  color: var(--sakura-ink);
+  font-size: var(--fs-2xs);
 }
 
 .hero-portrait-col {
@@ -477,13 +477,13 @@
 
 .portrait-caption {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: var(--fs-2xs);
   color: var(--text-muted);
 }
 
 .portrait-switcher {
   display: inline-flex;
-  border: 1px solid var(--border-outer);
+  border: 1px solid var(--border-control);
   border-radius: var(--radius-sm);
   overflow: hidden;
   background: var(--bg-surface-flat);
@@ -491,14 +491,14 @@
 
 .portrait-switch-btn {
   padding: 0.28rem 0.65rem;
-  font-size: 0.76rem;
+  font-size: var(--fs-2xs);
   color: var(--text-secondary);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .portrait-switch-btn.is-active {
   background: var(--sakura-soft);
-  color: var(--sakura);
+  color: var(--sakura-ink);
 }
 
 /* === 6. 文章目录账册行 === */
@@ -523,15 +523,15 @@
 
 .ledger-date {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: var(--fs-xs);
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .ledger-cat {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--sakura);
+  font-size: var(--fs-2xs);
+  color: var(--sakura-ink);
 }
 
 .ledger-title-wrap {
@@ -540,19 +540,19 @@
 
 .ledger-title {
   font-family: var(--font-display);
-  font-size: 1.12rem;
+  font-size: var(--fs-md);
   color: var(--text-primary);
   line-height: 1.45;
   transition: color 0.2s ease;
 }
 
 .ledger-row:hover .ledger-title {
-  color: var(--sakura);
+  color: var(--sakura-ink);
 }
 
 .ledger-summary {
   margin-top: 0.22rem;
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   color: var(--text-secondary);
   white-space: nowrap;
   overflow: hidden;
@@ -561,7 +561,7 @@
 
 .ledger-meta {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: var(--fs-2xs);
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -576,7 +576,7 @@
 
 .featured-post-title {
   font-family: var(--font-display);
-  font-size: clamp(1.36rem, 2.1vw, 1.68rem);
+  font-size: var(--fs-lg);
   color: var(--text-primary);
   line-height: 1.38;
   margin-top: 0.55rem;
@@ -584,7 +584,7 @@
 
 .featured-post-desc {
   color: var(--text-secondary);
-  font-size: 0.94rem;
+  font-size: var(--fs-base);
   line-height: 1.76;
 }
 
@@ -605,7 +605,7 @@
 
 .project-name {
   font-family: var(--font-mono);
-  font-size: 1.04rem;
+  font-size: var(--fs-base);
   font-weight: 500;
   color: var(--text-primary);
   word-break: break-word;
@@ -613,7 +613,7 @@
 
 .project-desc {
   color: var(--text-secondary);
-  font-size: 0.92rem;
+  font-size: var(--fs-sm);
   line-height: 1.72;
   flex: 1;
 }
@@ -623,13 +623,13 @@
   flex-wrap: wrap;
   gap: 0.35rem 0.95rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-2xs);
   color: var(--text-secondary);
 }
 
 .project-highlights li::before {
   content: "· ";
-  color: var(--sakura);
+  color: var(--sakura-ink);
 }
 
 .lang-badge {
@@ -638,7 +638,7 @@
   gap: 0.38rem;
   color: var(--text-primary);
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: var(--fs-2xs);
 }
 
 .lang-dot {
@@ -665,7 +665,7 @@
   padding-top: 0.75rem;
   border-top: 1px dashed var(--border-subtle);
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: var(--fs-2xs);
   color: var(--text-muted);
   flex-wrap: wrap;
 }
@@ -680,7 +680,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  color: var(--sakura);
+  color: var(--sakura-ink);
   white-space: nowrap;
 }
 
@@ -720,18 +720,18 @@
 
 .snippet-title {
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: var(--fs-md);
   color: var(--text-primary);
   line-height: 1.4;
 }
 
 .snippet-title a:hover {
-  color: var(--sakura);
+  color: var(--sakura-ink);
 }
 
 .snippet-summary {
   color: var(--text-secondary);
-  font-size: 0.87rem;
+  font-size: var(--fs-sm);
   line-height: 1.68;
 }
 
@@ -751,7 +751,7 @@
   background: var(--bg-elevated);
   border-bottom: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
-  font-size: 0.71rem;
+  font-size: var(--fs-2xs);
   color: var(--mauve);
 }
 
@@ -760,7 +760,7 @@
   padding: 0.78rem 0.9rem;
   overflow-x: auto;
   font-family: var(--font-mono);
-  font-size: 0.77rem;
+  font-size: var(--fs-2xs);
   line-height: 1.62;
   color: var(--text-primary);
 }
@@ -782,14 +782,14 @@
 
 .stack-domain {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: var(--fs-2xs);
   color: var(--mauve);
   margin-bottom: 0.12rem;
 }
 
 .stack-label {
   font-family: var(--font-display);
-  font-size: 0.98rem;
+  font-size: var(--fs-base);
   color: var(--text-primary);
   margin-bottom: 0.52rem;
 }
@@ -812,12 +812,12 @@
   gap: 0.75rem;
   padding: 0.68rem 0.2rem;
   border-bottom: 1px solid var(--border-subtle);
-  font-size: 0.89rem;
+  font-size: var(--fs-sm);
 }
 
 .spec-key {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: var(--fs-2xs);
   color: var(--mauve);
 }
 
@@ -861,27 +861,27 @@
 
 .timeline-period {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--sakura);
+  font-size: var(--fs-2xs);
+  color: var(--sakura-ink);
   margin-bottom: 0.22rem;
 }
 
 .timeline-title {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: var(--fs-md);
   color: var(--text-primary);
 }
 
 .timeline-org {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: var(--fs-2xs);
   color: var(--mauve);
   margin-top: 0.12rem;
 }
 
 .timeline-summary {
   color: var(--text-secondary);
-  font-size: 0.92rem;
+  font-size: var(--fs-sm);
   line-height: 1.72;
   margin-top: 0.45rem;
 }
@@ -927,7 +927,7 @@
   border: none;
   outline: none;
   color: var(--text-primary);
-  font-size: 0.98rem;
+  font-size: var(--fs-base);
 }
 
 .cmdk-input::placeholder {
@@ -943,8 +943,8 @@
 .cmdk-group-label {
   padding: 0.55rem 0.75rem 0.25rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--track-label);
   color: var(--text-muted);
   text-transform: uppercase;
 }
@@ -965,17 +965,17 @@
 .cmdk-item:hover,
 .cmdk-item.is-selected {
   background: var(--sakura-soft);
-  color: var(--sakura);
+  color: var(--sakura-ink);
 }
 
 .cmdk-item-title {
-  font-size: 0.93rem;
+  font-size: var(--fs-sm);
   color: inherit;
 }
 
 .cmdk-item-sub {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--fs-2xs);
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -987,7 +987,7 @@
   padding: 0.6rem 1.1rem;
   border-top: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--fs-2xs);
   color: var(--text-muted);
 }
 
@@ -1024,8 +1024,8 @@
   }
 
   .hero-subtitle {
-    font-size: 0.88rem;
-    letter-spacing: 0.04em;
+    font-size: var(--fs-sm);
+    letter-spacing: var(--track-cjk);
   }
 
   .hero-layout,
@@ -1061,7 +1061,7 @@
 
 @media (max-width: 520px) {
   .hero-code-body {
-    font-size: 0.7rem;
+    font-size: var(--fs-2xs);
     padding: 0.75rem 0.8rem;
   }
 }

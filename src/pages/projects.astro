@@ -43,8 +43,8 @@ function dotClass(lang: string) {
           <article class="ink-panel is-interactive project-card" data-proj-card data-category={project.category}>
             <div class="project-card-head">
               <div>
-                <h2 class="project-name" style="font-size:1.12rem;">{project.name}</h2>
-                <p style="font-size:0.86rem;color:var(--sakura);margin-top:0.2rem;">{project.subtitle}</p>
+                <h2 class="project-name" style="font-size:var(--fs-md);">{project.name}</h2>
+                <p style="font-size:var(--fs-sm);color:var(--sakura-ink);margin-top:0.2rem;">{project.subtitle}</p>
               </div>
               <span class:list={['chip', project.placeholder ? 'chip-mauve' : 'chip-sakura']}>
                 {project.category}

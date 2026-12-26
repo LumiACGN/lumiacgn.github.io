@@ -16,14 +16,14 @@
         autocomplete="off"
         spellcheck="false"
       />
-      <kbd class="chip" style="font-size:0.7rem;">ESC</kbd>
+      <kbd class="chip" style="font-size:var(--fs-2xs);">ESC</kbd>
     </div>
 
     <div id="cmdk-results" class="cmdk-results" role="listbox" aria-label="搜索结果"></div>
 
     <div class="cmdk-footer">
       <span>↑↓ 选择 · Enter 跳转 · Esc 关闭</span>
-      <span style="color:var(--sakura);">路弥 · 墨染樱</span>
+      <span style="color:var(--sakura-ink);">路弥 · 墨染樱</span>
     </div>
   </div>
 </div>
@@ -83,7 +83,7 @@
     function renderList() {
       if (!resultsEl) return;
       if (filtered.length === 0) {
-        resultsEl.innerHTML = '<div style="padding:1.6rem 1rem;text-align:center;color:var(--text-muted);font-size:0.9rem;">未找到匹配条目，试试「niri」、「Python」或「CSS」。</div>';
+        resultsEl.innerHTML = '<div style="padding:1.6rem 1rem;text-align:center;color:var(--text-muted);font-size:var(--fs-sm);">未找到匹配条目，试试「niri」、「Python」或「CSS」。</div>';
         return;
       }
 

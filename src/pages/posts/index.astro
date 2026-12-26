@@ -48,12 +48,12 @@ function fmtDate(d: Date) {
             type="search"
             placeholder="过滤标题、摘要或标签..."
             aria-label="过滤文章"
-            style="min-width:230px;flex:0 1 280px;padding:0.46rem 0.85rem;border-radius:var(--radius-sm);border:1px solid var(--border-outer);background:var(--bg-elevated);color:var(--text-primary);font-size:0.88rem;outline:none;"
+            style="min-width:230px;flex:0 1 280px;padding:0.46rem 0.85rem;border-radius:var(--radius-sm);border:1px solid var(--border-control);background:var(--bg-elevated);color:var(--text-primary);font-size:var(--fs-sm);outline:none;"
           />
         </div>
 
         <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
-          <span class="mono" style="font-size:0.74rem;color:var(--text-muted);margin-right:0.25rem;">tags:</span>
+          <span class="mono" style="font-size:var(--fs-2xs);color:var(--text-muted);margin-right:0.25rem;">tags:</span>
           <button type="button" class="chip chip-sakura" data-tag-filter="">全部标签</button>
           {allTags.map((tag) => (
             <button type="button" class="chip" data-tag-filter={tag}>#{tag}</button>

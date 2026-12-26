@@ -18,10 +18,9 @@ body {
   min-height: 100vh;
   font-family: var(--font-body);
   color: var(--text-body);
-  background: var(--bg-page);
-  background-attachment: fixed;
+  background: var(--bg-solid);
   line-height: 1.72;
-  letter-spacing: 0.015em;
+  letter-spacing: 0;
   overflow-x: clip;
   position: relative;
   -webkit-font-smoothing: antialiased;
@@ -30,7 +29,7 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* 极淡和纸微点纹理（呼应 gen_stage_cards.py 的 pattern#dots，无网格线俗套） */
+/* 极淡和纸微点纹理 + 页面渐变（单一固定合成层，避免 background-attachment: fixed 滚动重绘） */
 body::before {
   content: "";
   position: fixed;
@@ -39,9 +38,26 @@ body::before {
   z-index: 0;
   background-image:
     radial-gradient(var(--dots-color) 0.9px, transparent 0.9px),
-    radial-gradient(var(--dots-color) 0.65px, transparent 0.65px);
-  background-size: 34px 34px, 34px 34px;
-  background-position: 6px 8px, 24px 22px;
+    radial-gradient(var(--dots-color) 0.65px, transparent 0.65px),
+    var(--bg-page);
+  background-size: 34px 34px, 34px 34px, 100% 100%;
+  background-position: 6px 8px, 24px 22px, 0 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+[data-theme="dark"] .only-light {
+  display: none !important;
+}
+
+[data-theme="light"] .only-dark {
+  display: none !important;
 }
 
 .site-shell {
@@ -107,7 +123,7 @@ kbd {
 }
 
 ::selection {
-  background: var(--sakura);
+  background: var(--accent-fill);
   color: var(--text-on-accent);
 }
 
@@ -157,7 +173,7 @@ kbd {
   background: var(--sakura);
   color: var(--text-on-accent);
   border-radius: var(--radius-sm);
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
   transition: top 0.2s var(--ease-ink);
 }
 

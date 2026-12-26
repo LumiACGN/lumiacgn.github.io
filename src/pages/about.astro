@@ -16,7 +16,7 @@ import {
       <p class="page-banner-kicker">~/about · DEVELOPER PROFILE</p>
       <h1>关于与工作台</h1>
       <p class="page-banner-desc">
-        视觉氛围延续 <a href={SITE.profileRepoUrl} target="_blank" rel="noopener noreferrer" style="color:var(--sakura);border-bottom:1px dotted var(--sakura);">LumiACGN/LumiACGN</a> 的「墨染樱」风格，内容则聚焦软件工程、Linux 桌面折腾与日常工具沉淀。
+        视觉氛围延续 <a href={SITE.profileRepoUrl} target="_blank" rel="noopener noreferrer" style="color:var(--sakura-ink);border-bottom:1px dotted var(--sakura);">LumiACGN/LumiACGN</a> 的「墨染樱」风格，内容则聚焦软件工程、Linux 桌面折腾与日常工具沉淀。
       </p>
     </div>
   </section>
@@ -71,7 +71,7 @@ import {
           <h2 style="font-family:var(--font-display);font-size:clamp(1.45rem, 2.5vw, 1.95rem);color:var(--text-primary);">
             你好，我是路弥。
           </h2>
-          <p style="color:var(--text-secondary);font-size:0.95rem;line-height:1.82;">
+          <p style="color:var(--text-secondary);font-size:var(--fs-base);line-height:1.82;">
             一名喜欢把命令行、Wayland 桌面与个人工具都打磨得顺手且好看的程序员。这个独立站用于长期沉淀技术博客、开源项目文档、碎片 TIL 笔记和开发环境配置（当前文字为占位示例，可随时在 <code>src/data/site.ts</code> 和本文件中替换为真实经历）。
           </p>
           <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:0.25rem;">
@@ -81,7 +81,7 @@ import {
                 target={link.external ? '_blank' : undefined}
                 rel={link.external ? 'noopener noreferrer' : undefined}
                 class:list={['btn', link.label === 'GitHub' ? 'btn-primary' : 'btn-ghost']}
-                style="padding:0.46rem 0.95rem;font-size:0.86rem;"
+                style="padding:0.46rem 0.95rem;font-size:var(--fs-sm);"
               >
                 <span>{link.label}</span>
                 {link.external && <span aria-hidden="true">↗</span>}
@@ -107,7 +107,7 @@ import {
         {TECH_STACK.map((group) => (
           <div class="ink-panel">
             <p class="stack-domain">{group.domain}</p>
-            <h3 style="font-family:var(--font-display);font-size:1.18rem;color:var(--text-primary);margin-bottom:0.85rem;">
+            <h3 style="font-family:var(--font-display);font-size:var(--fs-md);color:var(--text-primary);margin-bottom:0.85rem;">
               {group.label}
             </h3>
             <div class="stack-items">
@@ -167,7 +167,7 @@ import {
   <section class="section-tight" style="padding-bottom:4.5rem;">
     <div class="container grid-2">
       <div class="ink-panel">
-        <h3 style="font-family:var(--font-display);font-size:1.25rem;color:var(--text-primary);margin-bottom:0.4rem;">
+        <h3 style="font-family:var(--font-display);font-size:var(--fs-md);color:var(--text-primary);margin-bottom:0.4rem;">
           开发环境 / Uses
         </h3>
         <div class="spec-rows">
@@ -181,13 +181,13 @@ import {
       </div>
 
       <div class="ink-panel" style="display:flex;flex-direction:column;gap:0.9rem;">
-        <h3 style="font-family:var(--font-display);font-size:1.25rem;color:var(--text-primary);">
+        <h3 style="font-family:var(--font-display);font-size:var(--fs-md);color:var(--text-primary);">
           站点架构与致谢
         </h3>
-        <p style="font-size:0.92rem;color:var(--text-secondary);line-height:1.78;">
+        <p style="font-size:var(--fs-sm);color:var(--text-secondary);line-height:1.78;">
           视觉层严格延续 <code>LumiACGN/LumiACGN</code> 的「墨夜樱 / 素笺樱」单色系规范（樱粉 / mauve / 深樱），零 TailwindCSS，全部样式采用原生模块化 CSS 构建。
         </p>
-        <ul style="display:grid;gap:0.42rem;font-size:0.88rem;color:var(--text-secondary);">
+        <ul style="display:grid;gap:0.42rem;font-size:var(--fs-sm);color:var(--text-secondary);">
           <li>· <strong>LXGW WenKai Screen</strong> — SIL Open Font License 1.1</li>
           <li>· <strong>JetBrains Mono &amp; Shippori Mincho</strong> — SIL OFL 1.1</li>
           <li>· <strong>Astro 7 &amp; Catppuccin Shiki Themes</strong> — MIT</li>
