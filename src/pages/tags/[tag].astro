@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PetalDivider from '../../components/PetalDivider.astro';
+import PostRow from '../../components/PostRow.astro';
+import { getPosts, slugifyTag } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const tagMap = new Map<string, { label: string; posts: typeof posts }>();
+
+  for (const post of posts) {
+    for (const tag of post.data.tags) {
+      const slug = slugifyTag(tag);
+      const entry = tagMap.get(slug);
+      if (entry) entry.posts.push(post);
+      else tagMap.set(slug, { label: tag, posts: [post] });
+    }
+  }
+
+  return Array.from(tagMap.entries()).map(([slug, data]) => ({
+    params: { tag: slug },
+    props: { tagLabel: data.label, posts: data.posts },
+  }));
+}
+
+const { tagLabel, posts } = Astro.props;
+---
+
+<BaseLayout title={`标签：#${tagLabel}`} description={`标签 #${tagLabel} 下的全部技术文章。`}>
+  <section class="page-banner">
+    <div class="container">
+      <p class="page-banner-kicker">~/tags/{slugifyTag(tagLabel)}</p>
+      <h1>#{tagLabel}</h1>
+      <p class="page-banner-desc">
+        该标签下共 {posts.length} 篇文章。
+        <a href="/tags/" class="text-link">浏览全部标签</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section-tight section-page-end">
+    <div class="container">
+      <div class="ledger-list">
+        {posts.map((post) => (
+          <PostRow post={post} variant="default" />
+        ))}
+      </div>
+
+      <div class="end-divider-wrap">
+        <PetalDivider />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

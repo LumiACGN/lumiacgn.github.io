@@ -1,12 +1,11 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PetalDivider from '../../components/PetalDivider.astro';
+import { fmtDate, getPosts, readingMinutes, slugifyTag } from '../../lib/posts';
 
 export async function getStaticPaths() {
-  const posts = (await getCollection('posts')).sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-  );
+  const posts = await getPosts();
 
   return posts.map((post, index) => ({
     params: { id: post.id },
@@ -21,35 +20,43 @@ export async function getStaticPaths() {
 const { post, prevPost, nextPost } = Astro.props;
 const { Content, headings } = await render(post);
 const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
-
-function fmtDate(d: Date) {
-  return d.toISOString().slice(0, 10);
-}
+const mins = readingMinutes(post);
+const pubDateStr = fmtDate(post.data.pubDate);
+const updatedDateStr = post.data.updatedDate ? fmtDate(post.data.updatedDate) : '';
 ---
 
-<BaseLayout title={post.data.title} description={post.data.description} showProgress={true}>
-  <article class="section-tight" style="padding-top:clamp(2.4rem, 4.5vw, 3.8rem);padding-bottom:4.5rem;">
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  showProgress={true}
+  type="article"
+  publishedTime={post.data.pubDate.toISOString()}
+  modifiedTime={post.data.updatedDate?.toISOString()}
+  tags={post.data.tags}
+>
+  <article class="section-tight article-section">
     <div class="container">
-      <div style="margin-bottom:1.2rem;">
-        <a href="/posts/" class="section-more mono" style="font-size:var(--fs-xs);">
+      <div class="article-back-wrap">
+        <a href="/posts/" class="section-more mono article-back-link">
           <span aria-hidden="true">←</span>
           <span>返回博客目录</span>
         </a>
       </div>
 
       <div class="article-layout">
-        <div>
+        <div class="article-main">
           <header class="article-header">
-            <div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;">
+            <div class="article-badges">
               <span class="chip chip-sakura">{post.data.category}</span>
               {post.data.placeholder && <span class="chip chip-mauve">占位示例</span>}
             </div>
             <h1>{post.data.title}</h1>
             <div class="article-meta">
-              <span>发布于 {fmtDate(post.data.pubDate)}</span>
-              <span>约 {post.data.readingMinutes} 分钟读完</span>
+              <span>发布于 {pubDateStr}</span>
+              {updatedDateStr && <span>更新于 {updatedDateStr}</span>}
+              <span>约 {mins} 分钟读完</span>
               {post.data.tags.map((t) => (
-                <span style="color:var(--text-secondary);">#{t}</span>
+                <a href={`/tags/${slugifyTag(t)}/`} class="article-tag-link">#{t}</a>
               ))}
             </div>
           </header>
@@ -64,11 +71,26 @@ function fmtDate(d: Date) {
             </div>
           )}
 
+          {tocHeadings.length > 0 && (
+            <details class="toc-mobile">
+              <summary class="toc-mobile-summary mono">卷目 · TOC</summary>
+              <ul class="toc-list">
+                {tocHeadings.map((h) => (
+                  <li>
+                    <a href={`#${h.slug}`} class:list={['toc-link', `depth-${h.depth}`]}>
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+
           <div class="prose" id="article-prose">
             <Content />
           </div>
 
-          <div style="margin-top:2.8rem;">
+          <div class="article-end-divider">
             <PetalDivider />
           </div>
 
@@ -112,51 +134,3 @@ function fmtDate(d: Date) {
     </div>
   </article>
 </BaseLayout>
-
-<script is:inline>
-  (() => {
-    // 1. 阅读进度条
-    const bar = document.getElementById('reading-progress');
-    const onScroll = () => {
-      if (!bar) return;
-      const doc = document.documentElement;
-      const max = doc.scrollHeight - doc.clientHeight;
-      const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
-      bar.style.width = `${pct.toFixed(1)}%`;
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    // 2. 代码块一键复制（标题栏已于构建时生成）
-    document.querySelectorAll('#article-prose .code-copy-btn[data-copy]').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const pre = btn.closest('.code-block-wrapper')?.querySelector('pre');
-        if (!pre) return;
-        try {
-          await navigator.clipboard.writeText(pre.textContent || '');
-          btn.textContent = '已复制 ✓';
-        } catch {
-          btn.textContent = '复制失败';
-        }
-        setTimeout(() => (btn.textContent = '复制'), 1800);
-      });
-    });
-
-    // 3. 卷目高亮（IntersectionObserver）
-    const tocLinks = Array.from(document.querySelectorAll('[data-toc-slug]'));
-    if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
-      const map = new Map(tocLinks.map((a) => [a.getAttribute('data-toc-slug'), a]));
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            tocLinks.forEach((a) => a.classList.remove('is-active'));
-            map.get(entry.target.id)?.classList.add('is-active');
-          });
-        },
-        { rootMargin: '-80px 0px -70% 0px', threshold: 0 }
-      );
-      document.querySelectorAll('#article-prose h2[id], #article-prose h3[id]').forEach((h) => obs.observe(h));
-    }
-  })();
-</script>

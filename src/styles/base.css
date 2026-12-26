@@ -203,4 +203,8 @@ kbd {
   .petal-fall-layer {
     display: none !important;
   }
+
+  .reading-progress {
+    animation-duration: auto !important;
+  }
 }

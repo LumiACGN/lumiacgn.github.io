@@ -372,6 +372,61 @@
   margin-top: 3rem;
 }
 
+.tag-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.tag-filter-label {
+  font-size: var(--fs-2xs);
+  color: var(--text-muted);
+  margin-right: 0.25rem;
+}
+
+.tag-all-link {
+  margin-left: auto;
+  font-size: var(--fs-2xs);
+  color: var(--sakura-ink);
+  white-space: nowrap;
+}
+
+.tag-all-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.tag-cloud-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-control);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: var(--fs-sm);
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.tag-cloud-item:hover {
+  border-color: var(--sakura);
+  color: var(--sakura-ink);
+  background: var(--sakura-soft);
+}
+
+.tag-cloud-count {
+  font-size: var(--fs-2xs);
+  color: var(--text-muted);
+}
+
 /* === 2. 按钮与标签 === */
 .btn {
   display: inline-flex;
@@ -1402,10 +1457,23 @@
   left: 0;
   z-index: 120;
   height: 2px;
-  width: 0%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
   background: linear-gradient(90deg, var(--mauve), var(--sakura));
   pointer-events: none;
-  transition: width 0.08s linear;
+}
+
+@supports (animation-timeline: scroll()) {
+  @keyframes lumiScrollProgress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  .reading-progress {
+    animation: lumiScrollProgress linear both;
+    animation-timeline: scroll(root);
+  }
 }
 
 @media (max-width: 1080px) {

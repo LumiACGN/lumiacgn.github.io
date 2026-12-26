@@ -1,18 +1,22 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PetalDivider from '../../components/PetalDivider.astro';
+import PostRow from '../../components/PostRow.astro';
+import { getPosts, slugifyTag } from '../../lib/posts';
 
-const posts = (await getCollection('posts')).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
-
+const posts = await getPosts();
 const categories = ['全部', ...Array.from(new Set(posts.map((p) => p.data.category)))];
-const allTags = Array.from(new Set(posts.flatMap((p) => p.data.tags)));
 
-function fmtDate(d: Date) {
-  return d.toISOString().slice(0, 10);
+const tagCounts = new Map<string, number>();
+for (const p of posts) {
+  for (const t of p.data.tags) {
+    tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1);
+  }
 }
+const topTags = Array.from(tagCounts.entries())
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .slice(0, 12)
+  .map(([tag]) => tag);
 ---
 
 <BaseLayout title="博客" description="技术博客归档：系统与桌面、后端工程、前端工具与 AI 工程实践。">
@@ -26,11 +30,11 @@ function fmtDate(d: Date) {
     </div>
   </section>
 
-  <section class="section-tight" style="padding-bottom:4.5rem;">
+  <section class="section-tight section-page-end">
     <div class="container">
-      <div class="ink-panel" style="margin-bottom:2rem;display:grid;gap:1.1rem;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
-          <div class="filter-tabs" role="tablist" aria-label="按分类筛选">
+      <div class="card filter-panel">
+        <div class="filter-panel-row">
+          <div class="filter-tabs" role="group" aria-label="按分类筛选">
             {categories.map((cat, idx) => (
               <button
                 type="button"
@@ -43,114 +47,47 @@ function fmtDate(d: Date) {
             ))}
           </div>
 
-          <input
-            id="archive-search"
-            type="search"
-            placeholder="过滤标题、摘要或标签..."
-            aria-label="过滤文章"
-            style="min-width:230px;flex:0 1 280px;padding:0.46rem 0.85rem;border-radius:var(--radius-sm);border:1px solid var(--border-control);background:var(--bg-elevated);color:var(--text-primary);font-size:var(--fs-sm);outline:none;"
-          />
+          <div class="filter-right">
+            <input
+              id="archive-search"
+              type="search"
+              class="field"
+              placeholder="过滤标题、摘要或标签..."
+              aria-label="过滤文章"
+            />
+            <span id="archive-count" class="filter-count mono" aria-live="polite">
+              共 {posts.length} 篇
+            </span>
+          </div>
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
-          <span class="mono" style="font-size:var(--fs-2xs);color:var(--text-muted);margin-right:0.25rem;">tags:</span>
-          <button type="button" class="chip chip-sakura" data-tag-filter="">全部标签</button>
-          {allTags.map((tag) => (
-            <button type="button" class="chip" data-tag-filter={tag}>#{tag}</button>
+        <div class="tag-filter-row" role="group" aria-label="按标签筛选">
+          <span class="mono tag-filter-label">tags:</span>
+          <button type="button" class="chip chip-sakura" data-tag-filter="" aria-pressed="true">
+            全部标签
+          </button>
+          {topTags.map((tag) => (
+            <button type="button" class="chip" data-tag-filter={tag} data-tag-slug={slugifyTag(tag)} aria-pressed="false">
+              #{tag}
+            </button>
           ))}
+          <a href="/tags/" class="tag-all-link mono">全部标签 →</a>
         </div>
       </div>
 
       <div id="archive-list" class="ledger-list">
         {posts.map((post) => (
-          <a
-            href={`/posts/${post.id}/`}
-            class="ledger-row"
-            data-post-item
-            data-category={post.data.category}
-            data-tags={post.data.tags.join(',')}
-            data-search={`${post.data.title} ${post.data.description} ${post.data.tags.join(' ')}`.toLowerCase()}
-          >
-            <span class="ledger-date">{fmtDate(post.data.pubDate)}</span>
-            <span class="ledger-cat">{post.data.category}</span>
-            <div class="ledger-title-wrap">
-              <div class="ledger-title">
-                {post.data.title}
-                {post.data.placeholder && (
-                  <span class="chip chip-mauve" style="margin-left:0.5rem;vertical-align:middle;">占位</span>
-                )}
-              </div>
-              <div class="ledger-summary">{post.data.description}</div>
-            </div>
-            <span class="ledger-meta">{post.data.readingMinutes} min</span>
-          </a>
+          <PostRow post={post} variant="default" />
         ))}
       </div>
 
-      <p id="archive-empty" hidden style="padding:3rem 1rem;text-align:center;color:var(--text-muted);">
+      <p id="archive-empty" class="empty-state" hidden>
         没有匹配的文章，请尝试切换分类或清空关键词。
       </p>
 
-      <div style="margin-top:3rem;">
+      <div class="end-divider-wrap">
         <PetalDivider label="END OF INDEX" />
       </div>
     </div>
   </section>
 </BaseLayout>
-
-<script is:inline>
-  (() => {
-    const items = Array.from(document.querySelectorAll('[data-post-item]'));
-    const catButtons = document.querySelectorAll('[data-cat-filter]');
-    const tagButtons = document.querySelectorAll('[data-tag-filter]');
-    const searchInput = document.getElementById('archive-search');
-    const emptyEl = document.getElementById('archive-empty');
-
-    let activeCat = '全部';
-    let activeTag = '';
-
-    function applyFilter() {
-      const q = (searchInput?.value || '').trim().toLowerCase();
-      let shown = 0;
-
-      items.forEach((el) => {
-        const cat = el.getAttribute('data-category') || '';
-        const tags = (el.getAttribute('data-tags') || '').split(',').filter(Boolean);
-        const hay = el.getAttribute('data-search') || '';
-
-        const matchCat = activeCat === '全部' || cat === activeCat;
-        const matchTag = !activeTag || tags.includes(activeTag);
-        const matchQ = !q || hay.includes(q);
-        const visible = matchCat && matchTag && matchQ;
-
-        el.hidden = !visible;
-        el.style.display = visible ? '' : 'none';
-        if (visible) shown += 1;
-      });
-
-      if (emptyEl) emptyEl.hidden = shown > 0;
-    }
-
-    catButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeCat = btn.getAttribute('data-cat-filter') || '全部';
-        catButtons.forEach((b) => {
-          const on = b === btn;
-          b.classList.toggle('is-active', on);
-          b.setAttribute('aria-pressed', String(on));
-        });
-        applyFilter();
-      });
-    });
-
-    tagButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeTag = btn.getAttribute('data-tag-filter') || '';
-        tagButtons.forEach((b) => b.classList.toggle('chip-sakura', b === btn));
-        applyFilter();
-      });
-    });
-
-    searchInput?.addEventListener('input', applyFilter);
-  })();
-</script>
