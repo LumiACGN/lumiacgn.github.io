@@ -1,3 +1,5 @@
+import { isEditableTarget } from './utils';
+
 const THEME_COLORS = {
   dark: '#15141f',
   light: '#faf0f6',
@@ -25,12 +27,6 @@ function applyTheme(theme: 'dark' | 'light', persist: boolean) {
 function toggleTheme() {
   const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
   applyTheme(next, true);
-}
-
-function isEditableTarget(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  const tag = target.tagName.toLowerCase();
-  return tag === 'input' || tag === 'textarea' || tag === 'select' || target.isContentEditable;
 }
 
 const themeBtn = document.getElementById('theme-toggle-btn');

@@ -1,3 +1,5 @@
+import { isEditableTarget } from './utils';
+
 interface SearchItem {
   group: string;
   title: string;
@@ -203,12 +205,6 @@ async function openDialog(prefill = '') {
   input.focus();
   await loadIndex();
   updateFilter(input.value);
-}
-
-function isEditableTarget(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  const tag = target.tagName.toLowerCase();
-  return tag === 'input' || tag === 'textarea' || tag === 'select' || target.isContentEditable;
 }
 
 openBtn?.addEventListener('click', () => {
