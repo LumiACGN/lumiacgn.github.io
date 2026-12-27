@@ -37,7 +37,7 @@ lumiacgn.github.io/
 │   │   └── notes/                 # TIL 笔记与代码片段 Markdown
 │   ├── data/
 │   │   ├── site.ts                # 站点信息、Hero profile.ts、NOW 近况、技术栈与时间线
-│   │   ├── projects.ts            # 开源项目列表（含真实仓库与占位槽位）
+│   │   ├── projects.ts            # 开源项目列表（收录全部公开仓库：主题插件 / 桌面配置 / 开源项目）
 │   │   └── illustrations.ts       # 插画元数据与画师署名 credit 字段
 │   ├── lib/
 │   │   ├── posts.ts               # 文章/笔记查询、阅读时长、日期与标签 slug 工具

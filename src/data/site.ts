@@ -94,20 +94,20 @@ export const EXPERIENCE_TIMELINE = [
     title: '[占位] 开源实践与技术积累',
     org: 'github.com/LumiACGN',
     summary:
-      '围绕 niri + Quickshell (Clavis Shell) 编写农历日历与 AI 用量看板等本地化小工具，并沉淀设计规范文档。',
-    tags: ['QML', 'SVG', 'GitHub Actions'],
+      '围绕 niri + Quickshell (Clavis Shell) 编写农历日历与 AI 用量看板，构建 4K 主题插件自动化管线（dsh-theme-ruruka、agy-theme-lumiacgn），并沉淀设计规范文档。',
+    tags: ['QML', 'Python', 'SVG', 'GitHub Actions'],
     placeholder: false,
   },
 ] as const;
 
 export const NOW = {
-  updatedAt: '2026-12-26',
+  updatedAt: '2026-12-27',
   items: [
-    '[占位] 完善 lumiacgn.github.io 独立站设计与内容迁移，接入构建时 GitHub 数据。',
-    '[占位] 持续迭代 niri + Quickshell (Clavis Shell) 侧边栏农历与 AI 用量扩展。',
-    '[占位] 整理个人常用的 CLI 安装器模板与 Linux Wayland 调试笔记。',
+    '开源并持续打磨 dsh-theme-ruruka（DeepSeek Harness）与 agy-theme-lumiacgn（Antigravity）两套原生 4K 主题插件。',
+    '完善 lumiacgn.github.io 独立站，接入构建时 GitHub 仓库统计与最新提交流。',
+    '持续维护 niri + Quickshell（Clavis Shell）侧边栏农历日历与 AI 用量看板扩展。',
   ],
-  placeholder: true,
+  placeholder: false,
 } as const;
 
 export const CONTACT_LINKS = [

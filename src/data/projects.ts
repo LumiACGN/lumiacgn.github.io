@@ -1,4 +1,4 @@
-export type ProjectCategory = '开源项目' | '桌面配置' | '占位示例';
+export type ProjectCategory = '主题插件' | '桌面配置' | '开源项目';
 
 export interface ProjectItem {
   id: string;
@@ -18,6 +18,34 @@ export interface ProjectItem {
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: 'dsh-theme-ruruka',
+    name: 'dsh-theme-ruruka',
+    subtitle: 'DeepSeek Harness 4K 魔法少女彩漫主题插件',
+    category: '主题插件',
+    language: 'JavaScript',
+    description:
+      '面向 DeepSeek Harness（DSH 0.2.2 – 0.4.x）的开源彩漫主题插件。内置 39 张 4K 分镜母版、SVG 蕾丝花边与魔法道具装饰、昼夜双生配色，通过 Cordis 零侵入注入并支持一键还原官方默认。',
+    highlights: ['39 张 4K 分镜与昼夜双生', '51/51 WCAG 对比度断言', 'Cordis 零侵入 · npm/CLI 安装'],
+    stack: ['JavaScript', 'CSS', 'Python', 'SVG', 'Cordis'],
+    repoUrl: 'https://github.com/LumiACGN/dsh-theme-ruruka',
+    status: '持续维护',
+    featured: true,
+  },
+  {
+    id: 'agy-theme-lumiacgn',
+    name: 'agy-theme-lumiacgn',
+    subtitle: 'Antigravity 原生 4K 二次元主题插件包',
+    category: '主题插件',
+    language: 'Python',
+    description:
+      '面向 27 英寸 4K 屏精调的 Antigravity 原生主题插件包（3840×2160），涵盖 Kisaki Fumo、森亚露露卡漫画原稿 / 暗夜哥特 / 双色特装与 Gemini 双子星穹共 11 套预设。内置 Python 4K 网点与动画 WebP 构建管线，全套色板及 18 项 Prism token 均通过 WCAG 2.1 AA 自动化校验。',
+    highlights: ['11 套原生 4K 主题预设', 'Python 4K 网点与动画 WebP 管线', 'WCAG 2.1 AA 自动化校验'],
+    stack: ['Python', 'SVG', 'WebP', 'PowerShell', 'Shell'],
+    repoUrl: 'https://github.com/LumiACGN/agy-theme-lumiacgn',
+    status: '持续维护',
+    featured: true,
+  },
+  {
     id: 'clavis-lunar-calendar',
     name: 'clavis-lunar-calendar',
     subtitle: 'Clavis Shell 农历日历扩展',
@@ -28,7 +56,7 @@ export const PROJECTS: ProjectItem[] = [
     highlights: ['离线本地历法', '休/班角标与节气', 'overlay 零侵入安装'],
     stack: ['JavaScript', 'QML', 'Python', 'Bash'],
     repoUrl: 'https://github.com/LumiACGN/clavis-lunar-calendar',
-    status: '真实仓库',
+    status: '开源仓库',
     featured: true,
   },
   {
@@ -42,8 +70,23 @@ export const PROJECTS: ProjectItem[] = [
     highlights: ['多供应商余额聚合', 'Claude Code 速率监控', '180 天本地历史'],
     stack: ['Python', 'QML', 'Bash', 'jq'],
     repoUrl: 'https://github.com/LumiACGN/clavis-ai-usage',
-    status: '真实仓库',
+    status: '开源仓库',
     featured: true,
+  },
+  {
+    id: 'lumiacgn-github-io',
+    name: 'lumiacgn.github.io',
+    subtitle: '「墨染樱」程序员独立个人站',
+    category: '开源项目',
+    language: 'Astro',
+    description:
+      '基于 Astro 7（Sätteri）与模块化 Vanilla CSS 构建的程序员独立个人站：自托管字体、单色系 CSS 变量 Shiki 高亮、原生 <dialog> 命令面板、构建时 GitHub 动态同步与全文 RSS。',
+    highlights: ['零 Tailwind 模块化 CSS', '自托管字体与单色系 Shiki', '构建时 GitHub 动态同步'],
+    stack: ['Astro', 'TypeScript', 'Vanilla CSS', 'Shiki', 'Sätteri'],
+    repoUrl: 'https://github.com/LumiACGN/lumiacgn.github.io',
+    demoUrl: 'https://lumiacgn.github.io/',
+    status: '本站源码',
+    featured: false,
   },
   {
     id: 'lumi-profile',
@@ -56,8 +99,8 @@ export const PROJECTS: ProjectItem[] = [
     highlights: ['字体子集化流水线', '双主题 SVG 生成器', 'GitHub Actions CI'],
     stack: ['Python', 'SVG / SMIL', 'GitHub Actions'],
     repoUrl: 'https://github.com/LumiACGN/LumiACGN',
-    status: '真实仓库',
-    featured: true,
+    status: '开源仓库',
+    featured: false,
   },
   {
     id: 'fefw-wiki',
@@ -71,35 +114,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['HTML', 'CSS', 'GitHub Pages'],
     repoUrl: 'https://github.com/LumiACGN/fefw-wiki',
     demoUrl: 'https://lumiacgn.github.io/fefw-wiki/',
-    status: '真实仓库',
+    status: '静态站点',
     featured: false,
-  },
-  {
-    id: 'placeholder-cli-backend',
-    name: '[占位项目 · CLI / 后端服务]',
-    subtitle: '预留用于主力命令行工具或服务端项目',
-    category: '占位示例',
-    language: 'Go / Rust',
-    description:
-      '这里预留给你的下一个硬核工程项目：例如高性能 CLI 工具、MCP Server、任务调度器或 HTTP API 服务。编辑 src/data/projects.ts 即可替换文案与仓库链接。',
-    highlights: ['可替换亮点一', '可替换亮点二', '支持仓库/在线双链'],
-    stack: ['Go / Rust', 'CLI', 'HTTP API'],
-    status: '占位槽位',
-    featured: true,
-    placeholder: true,
-  },
-  {
-    id: 'placeholder-web-tooling',
-    name: '[占位项目 · 前端 / 效率工具]',
-    subtitle: '预留用于 Web 工具、脚本或浏览器扩展',
-    category: '占位示例',
-    language: 'TypeScript',
-    description:
-      '可以展示你的浏览器插件、开发者小工具、组件库或自动化构建脚本。保留了语言指示点、特性摘要与技术栈标签结构。',
-    highlights: ['可替换亮点一', '可替换亮点二'],
-    stack: ['TypeScript', 'Web', 'Tooling'],
-    status: '占位槽位',
-    featured: false,
-    placeholder: true,
   },
 ];
