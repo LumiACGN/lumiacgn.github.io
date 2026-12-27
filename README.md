@@ -70,3 +70,7 @@ npm run preview  # 本地预览 dist/ 构建产物
 1. **插画画师署名（`credit` 字段）**：打开 `src/data/illustrations.ts`，为 `night`、`bouquet`、`portrait` 填写 `credit.artist` 与 `credit.source`（填写后插画说明处会自动渲染画师链接），并同步更新 `NOTICE`。当前 `bouquet.jpg` 使用了仓库历史中的向日葵花束图（原 `hero-bouquet2.jpg`），如需更换直接覆盖 `src/assets/illustrations/bouquet.jpg`。
 2. **最近在做（`NOW`）**：编辑 `src/data/site.ts` 中的 `NOW` 常量替换占位条目。
 3. **技术博客、项目与 TIL 笔记**：编辑 `src/content/posts/*.md`、`src/data/projects.ts` 与 `src/content/notes/*.md`，并将正式条目的 `placeholder` 设为 `false`。
+
+## 许可声明
+
+本仓库代码与原创内容采用 **MIT + NO CLAUDE License (MITNC-1.0)** 许可，详见 [LICENSE](LICENSE)。第三方字体、依赖与插画权属详见 [NOTICE](NOTICE)。
