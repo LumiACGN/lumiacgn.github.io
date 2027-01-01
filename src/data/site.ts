@@ -33,7 +33,7 @@ export const HERO_PROFILE_SOURCE = `export const developer = {
     'CLI Tooling',
     'AI Workflow',
   ],
-  stack: ['Python', 'TypeScript', 'QML', 'Bash'],
+  stack: ['Rust', 'TypeScript', 'Python', 'QML'],
   os: 'Arch Linux · niri + Quickshell',
 } as const;
 // LumiACGN · 系统工具 / Linux 桌面 / 工程实践`;
@@ -42,7 +42,7 @@ export const TECH_STACK = [
   {
     domain: 'Languages',
     label: '编程语言',
-    items: ['Python', 'TypeScript / JS', 'QML', 'Bash / Zsh', 'Go / Rust (占位)'],
+    items: ['Python', 'TypeScript / JS', 'QML', 'Bash / Zsh', 'Rust'],
   },
   {
     domain: 'Systems & Linux',
@@ -52,12 +52,12 @@ export const TECH_STACK = [
   {
     domain: 'Frontend & Web',
     label: '前端与工具',
-    items: ['Astro', 'Vanilla CSS', 'HTML5 / SVG', 'Vite', 'Shiki'],
+    items: ['Astro', 'Vue 3', 'Tauri v2', 'CodeMirror 6', 'Vanilla CSS', 'HTML5 / SVG', 'Vite', 'Shiki'],
   },
   {
     domain: 'Workflow & AI',
     label: '工程流与 AI',
-    items: ['Git / GitHub Actions', 'Neovim / VS Code', 'Claude Code', 'CLI Tooling'],
+    items: ['Git / GitHub Actions', 'DeepSeek Harness', 'Agent Skills', 'Neovim / VS Code', 'Claude Code', 'CLI Tooling'],
   },
 ] as const;
 
@@ -94,18 +94,18 @@ export const EXPERIENCE_TIMELINE = [
     title: '[占位] 开源实践与技术积累',
     org: 'github.com/LumiACGN',
     summary:
-      '围绕 niri + Quickshell (Clavis Shell) 编写农历日历与 AI 用量看板，构建 4K 主题插件自动化管线（dsh-theme-ruruka、agy-theme-lumiacgn），并沉淀设计规范文档。',
-    tags: ['QML', 'Python', 'SVG', 'GitHub Actions'],
+      '围绕 Tauri v2 + Rust 打造超轻量 SQL 客户端 MithrilSQL，开发 DeepSeek Harness 工作台插件套件（dsh-taskkit、dsh-codekit、dsh-source-control），维护 Clavis Shell 桌面扩展、4K 主题插件与 Agent Skills。',
+    tags: ['Rust', 'TypeScript', 'Python', 'QML'],
     placeholder: false,
   },
 ] as const;
 
 export const NOW = {
-  updatedAt: '2026-12-27',
+  updatedAt: '2027-01-01',
   items: [
-    '开源并持续打磨 dsh-theme-ruruka（DeepSeek Harness）与 agy-theme-lumiacgn（Antigravity）两套原生 4K 主题插件。',
-    '完善 lumiacgn.github.io 独立站，接入构建时 GitHub 仓库统计与最新提交流。',
-    '持续维护 niri + Quickshell（Clavis Shell）侧边栏农历日历与 AI 用量看板扩展。',
+    '打造超轻量桌面 SQL 客户端 MithrilSQL（Tauri v2 + Rust + Vue 3，内置 DuckDB，空闲仅 ~38–50 MB）。',
+    '完善 DeepSeek Harness 工程插件套件：dsh-taskkit（本地确定性工作流）、dsh-codekit（轻量代码工作台）、dsh-source-control（多工作区 Git）。',
+    '持续维护 4K 主题插件（dsh-theme-ruruka 等）与通用 Agent Skills（gemini-web-image-skill、dsh-acgn-theme-skill）。',
   ],
   placeholder: false,
 } as const;
